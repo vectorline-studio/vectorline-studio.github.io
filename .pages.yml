@@ -1,0 +1,506 @@
+# Pages CMS — Sajjadi Studio / استودیو سجادی
+# Canonical structured content file and image library for the static website.
+media:
+  input: assets/img
+  output: assets/img
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp, svg]
+
+components:
+  bilingual_text:
+    type: object
+    label: متن دوزبانه / Bilingual text
+    fields:
+      - name: fa
+        label: فارسی
+        type: text
+      - name: en
+        label: English
+        type: text
+
+  bilingual_string:
+    type: object
+    label: عنوان دوزبانه / Bilingual label
+    fields:
+      - name: fa
+        label: فارسی
+        type: string
+      - name: en
+        label: English
+        type: string
+
+  bilingual_list:
+    type: object
+    label: فهرست دوزبانه / Bilingual list
+    fields:
+      - name: fa
+        label: موارد فارسی
+        type: string
+        list: true
+      - name: en
+        label: English items
+        type: string
+        list: true
+
+  fact_item:
+    type: object
+    label: مشخصهٔ کلیدی / Profile fact
+    fields:
+      - name: label
+        label: عنوان
+        component: bilingual_string
+      - name: value
+        label: مقدار
+        component: bilingual_string
+
+  contact_details:
+    type: object
+    label: راه‌های ارتباطی / Contact details
+    fields:
+      - name: email
+        label: ایمیل
+        type: string
+      - name: phoneDisplay
+        label: شماره نمایشی تلفن
+        type: string
+      - name: whatsappNumber
+        label: شماره واتساپ
+        type: string
+      - name: baleUsername
+        label: شناسه بله
+        type: string
+      - name: telegramUsername
+        label: شناسه تلگرام
+        type: string
+      - name: github
+        label: GitHub
+        type: string
+      - name: linkedin
+        label: LinkedIn
+        type: string
+      - name: driveShowcase
+        label: پوشه نمونه‌کارهای Google Drive
+        type: string
+      - name: website
+        label: وب‌سایت
+        type: string
+      - name: responseTime
+        label: زمان پاسخ‌گویی
+        component: bilingual_string
+
+  team_capacity:
+    type: object
+    label: وضعیت ظرفیت تیم / Team capacity
+    fields:
+      - name: status
+        label: وضعیت ظرفیت
+        type: select
+        options:
+          values:
+            - { value: available, label: آماده پذیرش پروژه / Available }
+            - { value: busy, label: تکمیل ظرفیت / Busy }
+      - name: label
+        label: متن وضعیت
+        component: bilingual_string
+
+  gallery_image:
+    type: object
+    label: تصویر گالری / Gallery image
+    fields:
+      - name: src
+        label: مسیر تصویر
+        type: image
+      - name: caption
+        label: کپشن
+        component: bilingual_string
+
+  project_video:
+    type: object
+    label: ویدئوی پروژه / Project video
+    fields:
+      - name: url
+        label: لینک آپارات، YouTube یا MP4/WebM
+        type: string
+      - name: title
+        label: عنوان ویدئو
+        component: bilingual_string
+
+  project_audio:
+    type: object
+    label: فایل صوتی / Audio
+    fields:
+      - name: src
+        label: مسیر یا لینک فایل صوتی
+        type: string
+      - name: title
+        label: عنوان صوتی
+        component: bilingual_string
+
+  code_or_schematic:
+    type: object
+    label: کد یا شماتیک / Code or schematic
+    fields:
+      - name: title
+        label: عنوان
+        component: bilingual_string
+      - name: language
+        label: زبان کدنویسی
+        type: string
+      - name: code
+        label: قطعه کد
+        type: code
+      - name: image
+        label: تصویر شماتیک
+        type: image
+      - name: fallback
+        label: مسیر تصویر جایگزین
+        type: string
+
+  timeline_item:
+    type: object
+    label: سابقه / Timeline item
+    fields:
+      - name: type
+        label: نوع سابقه
+        type: select
+        options:
+          values: [edu, work, activity]
+      - name: typeLabel
+        label: برچسب نوع سابقه
+        component: bilingual_string
+      - name: title
+        label: عنوان
+        component: bilingual_string
+      - name: org
+        label: سازمان یا دانشگاه
+        component: bilingual_string
+      - name: date
+        label: بازه زمانی
+        component: bilingual_string
+      - name: bullets
+        label: شرح فعالیت‌ها
+        component: bilingual_list
+
+  skill_item:
+    type: object
+    label: مهارت / Skill
+    fields:
+      - name: name
+        label: نام مهارت
+        type: string
+      - name: level
+        label: سطح تسلط
+        type: select
+        options:
+          values:
+            - { value: advanced, label: پیشرفته / Advanced }
+            - { value: intermediate, label: متوسط / Intermediate }
+            - { value: familiar, label: آشنایی / Familiar }
+
+  project_item:
+    type: object
+    label: پروژه / Project
+    fields:
+      - name: id
+        label: شناسه پوشه (slug)
+        type: string
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: category
+        label: دسته‌بندی
+        type: select
+        options:
+          values:
+            - { value: web, label: وب / Web }
+            - { value: hardware, label: سخت‌افزار / Hardware }
+            - { value: media, label: رسانه / Media }
+      - name: featured
+        label: پروژه شاخص
+        type: boolean
+      - name: year
+        label: سال
+        component: bilingual_string
+      - name: coverImage
+        label: کاور پروژه
+        type: image
+      - name: fallbackImage
+        label: تصویر جایگزین کاور
+        type: string
+      - name: gallery
+        label: گالری ۱ تا ۶+ تصویر
+        type: object
+        component: gallery_image
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'تصویر {index}'
+      - name: videos
+        label: ویدئوها
+        type: object
+        component: project_video
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'ویدئو {index}'
+      - name: audio
+        label: نمونه صوتی
+        component: project_audio
+      - name: codeOrSchematic
+        label: کد یا شماتیک
+        component: code_or_schematic
+      - name: liveUrl
+        label: لینک زنده
+        type: string
+      - name: driveUrl
+        label: لینک Google Drive
+        type: string
+      - name: liveLabel
+        label: متن دکمه لینک
+        component: bilingual_string
+      - name: serviceKey
+        label: شناسه خدمت
+        type: string
+      - name: title
+        label: عنوان پروژه
+        component: bilingual_string
+      - name: summary
+        label: خلاصه پروژه
+        component: bilingual_text
+      - name: problem
+        label: مسئله و چالش
+        component: bilingual_text
+      - name: solution
+        label: راه‌حل
+        component: bilingual_text
+      - name: deliverables
+        label: خروجی‌ها
+        component: bilingual_list
+      - name: role
+        label: نقش اجرایی
+        component: bilingual_string
+      - name: team
+        label: تیم اجرایی
+        component: bilingual_string
+      - name: tools
+        label: ابزارها
+        type: string
+        list: true
+
+content:
+  - name: studio_data
+    label: تنظیمات و محتوای استودیو / Studio content
+    type: file
+    path: assets/data/portfolio-data.json
+    fields:
+      - name: brand
+        label: هویت برند
+        type: object
+        fields:
+          - { name: logoDark, label: لوگوی تیره, type: image }
+          - { name: logoLight, label: لوگوی روشن, type: image }
+          - { name: favicon, label: فاوآیکون, type: image }
+          - { name: fallbackLogo, label: لوگوی جایگزین, type: string }
+      - name: teamCapacity
+        label: ظرفیت تیم‌ها
+        type: object
+        fields:
+          - { name: webMedia, label: تیم وب و رسانه, component: team_capacity }
+          - { name: hardware, label: تیم مهندسی برق و سخت‌افزار, component: team_capacity }
+      - name: profile
+        label: پروفایل و تماس
+        type: object
+        fields:
+          - { name: brandName, label: نام برند, component: bilingual_string }
+          - { name: brandSubtitle, label: زیرعنوان برند, component: bilingual_string }
+          - { name: name, label: نام مؤسس, component: bilingual_string }
+          - { name: monogram, label: مونوگرام, component: bilingual_string }
+          - { name: avatar, label: تصویر پرتره, type: image }
+          - { name: fallbackAvatar, label: پرتره جایگزین, type: string }
+          - { name: heroVisual, label: تصویر نمایشی هیرو, type: image }
+          - { name: fallbackHeroVisual, label: تصویر جایگزین هیرو, type: string }
+          - { name: iutBadge, label: نشان دانشگاه, component: bilingual_string }
+          - { name: availability, label: وضعیت همکاری, component: bilingual_string }
+          - { name: location, label: موقعیت مکانی, component: bilingual_string }
+          - { name: locationShort, label: موقعیت کوتاه, component: bilingual_string }
+          - { name: headline, label: عنوان حرفه‌ای, component: bilingual_text }
+          - { name: heroTitleHtml, label: تیتر اصلی هیرو, component: bilingual_text }
+          - { name: heroLead, label: معرفی کوتاه, component: bilingual_text }
+          - { name: typingRoles, label: عناوین چرخشی, component: bilingual_list }
+          - name: bio
+            label: زندگی‌نامه
+            component: bilingual_text
+          - name: contact
+            label: اطلاعات تماس
+            component: contact_details
+      - name: projects
+        label: نمونه‌کارها / Projects
+        type: object
+        component: project_item
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title.fa}'
+      - name: timeline
+        label: سوابق تحصیلی و شغلی
+        type: object
+        component: timeline_item
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title.fa}'
+      - name: certifications
+        label: گواهی‌نامه‌ها
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: id, label: شناسه, type: string }
+          - { name: code, label: کد گواهی, type: string }
+          - { name: title, label: عنوان, component: bilingual_string }
+          - { name: issuer, label: صادرکننده, component: bilingual_string }
+          - { name: image, label: تصویر گواهی, type: image }
+          - { name: fallbackImage, label: تصویر جایگزین, type: string }
+      - name: skills
+        label: دسته‌بندی مهارت‌ها
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: id, label: شناسه, type: string }
+          - { name: icon, label: آیکون, type: string }
+          - { name: tone, label: تم رنگی, type: string }
+          - { name: title, label: عنوان دسته, component: bilingual_string }
+          - { name: subtitle, label: زیرعنوان, component: bilingual_string }
+          - name: items
+            label: مهارت‌ها
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - { name: name, label: نام مهارت, type: string }
+              - name: level
+                label: سطح تسلط
+                type: select
+                options:
+                  values:
+                    - { value: advanced, label: پیشرفته }
+                    - { value: intermediate, label: متوسط }
+                    - { value: familiar, label: آشنایی }
+      - name: packages
+        label: پکیج‌های خدمات
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: id, label: شناسه, type: string }
+          - { name: featured, label: پکیج شاخص, type: boolean }
+          - { name: title, label: عنوان, component: bilingual_string }
+          - { name: badge, label: نشان, component: bilingual_string }
+          - { name: audience, label: مخاطب هدف, component: bilingual_text }
+          - { name: price, label: قیمت, component: bilingual_string }
+          - { name: duration, label: مدت اجرا, component: bilingual_string }
+          - { name: features, label: امکانات, component: bilingual_list }
+          - { name: departmentKey, label: شناسه دپارتمان, type: string }
+          - { name: serviceKeys, label: شناسه خدمات, type: string, list: true }
+          - { name: presetTitle, label: عنوان پیش‌فرض فرم سفارش, component: bilingual_string }
+      - name: testimonials
+        label: نظرات مشتریان
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: initials, label: حروف اختصاری, type: string }
+          - { name: initialsEn, label: Initials (English), type: string }
+          - { name: name, label: نام, component: bilingual_string }
+          - { name: role, label: سمت, component: bilingual_string }
+          - { name: quote, label: متن نظر, component: bilingual_text }
+      - name: faqs
+        label: سؤالات متداول
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: q, label: پرسش, component: bilingual_text }
+          - { name: a, label: پاسخ, component: bilingual_text }
+      - name: teams
+        label: تصاویر تیم‌ها
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: id, label: شناسه, type: string }
+          - { name: code, label: کد تیم, type: string }
+          - { name: tone, label: تم رنگی, type: string }
+          - { name: image, label: تصویر تیم, type: image }
+          - { name: imageAlt, label: متن جایگزین تصویر, component: bilingual_string }
+          - { name: fallbackImage, label: تصویر جایگزین, type: string }
+          - { name: title, label: عنوان, component: bilingual_string }
+          - { name: desc, label: توضیح, component: bilingual_text }
+          - { name: roles, label: نقش‌ها, component: bilingual_list }
+      - name: metrics
+        label: شاخص‌های صفحه اصلی
+        type: object
+        list: true
+        fields:
+          - { name: value, label: مقدار, component: bilingual_string }
+          - { name: title, label: عنوان, component: bilingual_string }
+          - { name: desc, label: توضیح, component: bilingual_text }
+          - { name: tone, label: رنگ, type: string }
+      - name: departments
+        label: دپارتمان‌ها
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: id, label: شناسه, type: string }
+          - { name: index, label: شماره نمایشی, type: string }
+          - { name: tone, label: تم رنگی, type: string }
+          - { name: icon, label: آیکون, type: string }
+          - { name: serviceKey, label: شناسه خدمت, type: string }
+          - { name: title, label: عنوان, component: bilingual_string }
+          - { name: desc, label: توضیح, component: bilingual_text }
+          - { name: items, label: فهرست خدمات, component: bilingual_list }
+          - { name: tools, label: ابزارها, type: string, list: true }
+      - name: workflow
+        label: مراحل گردش‌کار
+        type: object
+        list: true
+        fields:
+          - { name: num, label: شماره, component: bilingual_string }
+          - { name: title, label: عنوان, component: bilingual_string }
+          - { name: desc, label: توضیح, component: bilingual_text }
+      - name: quoteDepartments
+        label: گزینه‌های دپارتمان فرم سفارش
+        type: object
+        list: true
+        fields:
+          - { name: value, label: مقدار, type: string }
+          - { name: label, label: عنوان, component: bilingual_string }
+      - name: quoteServices
+        label: گزینه‌های خدمات فرم سفارش
+        type: object
+        list: true
+        fields:
+          - { name: key, label: کلید, type: string }
+          - { name: label, label: عنوان, component: bilingual_string }
+      - name: quoteTimelines
+        label: بازه‌های زمانی فرم سفارش
+        type: object
+        list: true
+        fields:
+          - { name: value, label: مقدار, type: string }
+          - { name: label, label: عنوان, component: bilingual_string }
+      - name: quoteConsultSlots
+        label: زمان‌های مشاوره
+        type: object
+        list: true
+        fields:
+          - { name: value, label: مقدار, type: string }
+          - { name: label, label: عنوان, component: bilingual_string }
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      update: 'content: update {path}'

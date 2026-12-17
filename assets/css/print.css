@@ -1,0 +1,142 @@
+@page {
+  size: A4 portrait;
+  margin: 11mm 13mm;
+}
+html, body {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  font-size: 9.5pt !important;
+  line-height: 1.5 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.ambient-bg,
+.site-shell,
+.mobile-dock,
+.mobile-drawer,
+.mobile-drawer-backdrop,
+.modal-backdrop,
+.toast {
+  display: none !important;
+}
+#print-resume {
+  display: block !important;
+  width: 100%;
+  color: #0F172A;
+}
+.pr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block-end: 10px;
+  border-block-end: 2px solid #0891B2;
+  margin-block-end: 12px;
+}
+.pr-name {
+  font-size: 19pt;
+  font-weight: 800;
+  color: #0B1220;
+  line-height: 1.15;
+}
+.pr-headline {
+  font-size: 9.8pt;
+  color: #0891B2;
+  font-weight: 700;
+  margin-block-start: 3px;
+}
+.pr-location {
+  font-size: 8.5pt;
+  color: #475569;
+  margin-block-start: 2px;
+}
+.pr-contacts {
+  font-size: 8.2pt;
+  color: #334155;
+  text-align: end;
+  line-height: 1.55;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.pr-section {
+  margin-block-end: 11px;
+  break-inside: avoid;
+}
+.pr-section-title {
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: #0B1220;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-block-end: 3px;
+  border-block-end: 1px solid #CBD5E1;
+  margin-block-end: 7px;
+}
+.pr-summary {
+  font-size: 9pt;
+  color: #334155;
+  line-height: 1.6;
+}
+.pr-item {
+  margin-block-end: 7px;
+  break-inside: avoid;
+}
+.pr-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.pr-item-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #0F172A;
+}
+.pr-item-date {
+  font-size: 8.2pt;
+  color: #0891B2;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pr-item-sub {
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.pr-bullets {
+  margin-block-start: 2px;
+  padding-inline-start: 14px;
+  list-style: disc;
+  font-size: 8.5pt;
+  color: #334155;
+}
+.pr-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+}
+.pr-skill-row {
+  font-size: 8.4pt;
+  line-height: 1.45;
+}
+.pr-skill-row strong {
+  color: #0F172A;
+}
+.pr-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+.pr-footer {
+  margin-block-start: 10px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid #E2E8F0;
+  font-size: 7.8pt;
+  color: #64748B;
+  display: flex;
+  justify-content: space-between;
+}
+  

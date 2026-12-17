@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D16" />
+  <title>پنل مدیریت استودیو سجادی | Sajjadi Studio CMS</title>
+  <meta name="description" content="پنل مدیریت محتوای رزومه و استودیوی سجادی؛ ویرایش اطلاعات، پروژه‌ها، مهارت‌ها و انتشار در GitHub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/admin.css" />
+</head>
+<body class="admin-page">
+  <div class="admin-shell">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="./index.html" aria-label="بازگشت به سایت">
+        <span class="admin-brand-mark">S<span>.</span></span>
+        <span><strong>SAJJADI STUDIO</strong><small>CONTENT MANAGEMENT</small></span>
+      </a>
+      <div class="admin-top-actions">
+        <span class="admin-save-state" id="save-state">همگام با فایل داده</span>
+        <button class="btn btn-secondary btn-sm" id="language-toggle" type="button">English</button>
+        <button class="btn btn-secondary btn-sm" id="admin-theme-toggle" data-label-fa="تغییر پوسته" data-label-en="Toggle theme" type="button">تغییر پوسته</button>
+        <a class="btn btn-primary btn-sm" href="./index.html" target="_blank" rel="noopener"><span data-label-fa="مشاهده سایت" data-label-en="View site">مشاهده سایت</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar-intro">
+          <span class="eyebrow">STUDIO CONTROL CENTER</span>
+          <h1 id="dashboard-title">مدیریت محتوای استودیو</h1>
+          <p id="dashboard-subtitle">بدون ویرایش مستقیم کد، تمام بخش‌های پویا را مدیریت کنید.</p>
+        </div>
+        <nav class="admin-nav" aria-label="بخش‌های پنل">
+          <button type="button" class="admin-nav-item active" data-tab="identity"><span>01</span><b data-label-fa="هویت، پروفایل و تیم‌ها" data-label-en="Identity, Profile & Teams">هویت، پروفایل و تیم‌ها</b></button>
+          <button type="button" class="admin-nav-item" data-tab="projects"><span>02</span><b data-label-fa="نمونه‌کارها و گالری پروژه" data-label-en="Projects & Galleries">نمونه‌کارها و گالری پروژه</b></button>
+          <button type="button" class="admin-nav-item" data-tab="career"><span>03</span><b data-label-fa="سوابق و گواهی‌نامه‌ها" data-label-en="Timeline & Certificates">سوابق و گواهی‌نامه‌ها</b></button>
+          <button type="button" class="admin-nav-item" data-tab="skills"><span>04</span><b data-label-fa="مهارت‌ها و ابزارها" data-label-en="Skills & Tools">مهارت‌ها و ابزارها</b></button>
+          <button type="button" class="admin-nav-item" data-tab="content"><span>05</span><b data-label-fa="پکیج‌ها، نظرات و محتوای سایت" data-label-en="Packages, Reviews & Content">پکیج‌ها، نظرات و محتوای سایت</b></button>
+          <button type="button" class="admin-nav-item" data-tab="publish"><span>06</span><b data-label-fa="انتشار، پشتیبان و GitHub" data-label-en="Publish, Backup & GitHub">انتشار، پشتیبان و GitHub</b></button>
+        </nav>
+        <div class="admin-sidebar-foot">
+          <span class="status-dot"></span>
+          <span id="connection-status">در حال بارگذاری داده‌ها…</span>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-main-head">
+          <div>
+            <span class="eyebrow" id="active-eyebrow">01 / IDENTITY</span>
+            <h2 id="active-title">هویت، پروفایل و ظرفیت تیم‌ها</h2>
+            <p id="active-description">اطلاعات برند، اطلاعات تماس، مسیر تصاویر و وضعیت دو تیم اجرایی.</p>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="save-draft-btn" data-label-fa="ذخیره پیش‌نویس" data-label-en="Save draft">ذخیره پیش‌نویس</button>
+            <button type="button" class="btn btn-primary btn-sm" id="live-preview-btn" data-label-fa="پیش‌نمایش زنده ↗" data-label-en="Live Preview ↗">پیش‌نمایش زنده ↗</button>
+          </div>
+        </div>
+
+        <div class="admin-notice" id="admin-notice" hidden></div>
+        <section class="admin-panel" id="editor-panel" aria-live="polite">
+          <div class="admin-loading"><span class="loader-ring"></span><p>در حال آماده‌سازی پنل مدیریت…</p></div>
+        </section>
+
+        <footer class="admin-footer">
+          <span>SAJJADI STUDIO CMS <span class="muted-separator">/</span> JSON-FIRST STATIC ARCHITECTURE</span>
+          <span data-label-fa="تغییرات سایت پس از انتشار فایل JSON در مخزن اعمال می‌شود." data-label-en="Site changes go live after the JSON file is published to the repository.">تغییرات سایت پس از انتشار فایل JSON در مخزن اعمال می‌شود.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <input type="file" id="restore-json-input" accept=".json,application/json" hidden />
+  <input type="file" id="upload-image-input" accept="image/*" hidden />
+
+  <!-- Legacy script is retained as a fallback when this page is opened offline. -->
+  <script src="./assets/js/portfolio-data.js" defer></script>
+  <script src="./assets/js/admin.js" defer></script>
+</body>
+</html>

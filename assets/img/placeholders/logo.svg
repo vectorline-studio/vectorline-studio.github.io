@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090D16"/>
+  <rect x="4" y="4" width="56" height="56" rx="13" stroke="url(#logoGrad)" stroke-width="2.5"/>
+  <path d="M16 44V20l16 16 16-16v24" stroke="url(#logoGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="20" r="3" fill="#06B6D4"/>
+  <circle cx="48" cy="20" r="3" fill="#8B5CF6"/>
+</svg>

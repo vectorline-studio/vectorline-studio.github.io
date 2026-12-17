@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none">
+  <rect width="1000" height="700" rx="28" fill="#090D16"/>
+  <rect x="28" y="28" width="944" height="644" rx="20" stroke="#10B981" stroke-width="3" stroke-opacity="0.7"/>
+  <rect x="44" y="44" width="912" height="612" rx="14" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="500" cy="175" r="54" fill="#10B981" fill-opacity="0.16" stroke="#06B6D4" stroke-width="3"/>
+  <path d="M500 144L510 165L533 168L516 184L520 207L500 196L480 207L484 184L467 168L490 165L500 144Z" fill="#10B981"/>
+  <rect x="355" y="256" width="290" height="36" rx="18" fill="#06B6D4" fill-opacity="0.2" stroke="#06B6D4" stroke-opacity="0.5"/>
+  <text x="500" y="280" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">ACHIEVEMENT PREVIEW</text>
+  <text x="500" y="362" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="36" font-weight="800">Quera Algorithmic Track</text>
+  <text x="500" y="414" text-anchor="middle" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="600">Structured Programming &amp; Data Structures • C++ / Python</text>
+  <line x1="250" y1="472" x2="750" y2="472" stroke="#10B981" stroke-width="2" stroke-opacity="0.45"/>
+  <text x="500" y="524" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="700">Seyyed Mahdi Sajjadi</text>
+  <rect x="260" y="566" width="480" height="38" rx="19" fill="#111827" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="500" y="590" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono, monospace" font-size="13">DROP REAL IMAGE AT: assets/img/certificates/quera.jpg</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#070D19"/>
+  <rect x="60" y="46" width="680" height="226" rx="16" fill="#0B1324" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="86" y="78" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">XILINX VIVADO • TIMING SIMULATION (VERILOG HDL)</text>
+  <text x="86" y="122" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">CLK</text>
+  <path d="M150 126 H180 V106 H210 V126 H240 V106 H270 V126 H300 V106 H330 V126 H360 V106 H390 V126 H420 V106 H450 V126 H480 V106 H510 V126 H540 V106 H570 V126 H600 V106 H630 V126 H660 V106 H690 V126 H715" stroke="#10B981" stroke-width="2.5"/>
+  <text x="86" y="176" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">DATA</text>
+  <path d="M150 170 L165 158 H285 L300 170 L285 182 H165 Z M300 170 L315 158 H475 L490 170 L475 182 H315 Z M490 170 L505 158 H695 L710 170 L695 182 H505 Z" stroke="#06B6D4" stroke-width="2" fill="#06B6D4" fill-opacity="0.1"/>
+  <rect x="60" y="294" width="324" height="160" rx="16" fill="#0B1324" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <rect x="92" y="324" width="100" height="100" rx="10" fill="#1E293B" stroke="#06B6D4" stroke-width="2"/>
+  <text x="142" y="376" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">FPGA</text>
+  <rect x="404" y="294" width="336" height="160" rx="16" fill="#0B1324" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="428" y="336" fill="#8B5CF6" font-family="JetBrains Mono, monospace" font-size="12">always @(posedge clk) begin</text>
+  <text x="444" y="366" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="12">data_out &lt;= pipeline_reg;</text>
+  <text x="428" y="396" fill="#8B5CF6" font-family="JetBrains Mono, monospace" font-size="12">end</text>
+</svg>

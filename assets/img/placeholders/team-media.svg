@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" fill="none">
+  <defs>
+    <linearGradient id="tmBg" x1="0" y1="0" x2="1200" y2="627" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#110C24"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="tmAcc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="627" fill="url(#tmBg)"/>
+  <circle cx="940" cy="140" r="220" fill="#8B5CF6" fill-opacity="0.18"/>
+  <circle cx="240" cy="500" r="200" fill="#06B6D4" fill-opacity="0.14"/>
+  <rect x="110" y="75" width="620" height="330" rx="20" fill="#090D16" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="420" cy="240" r="46" fill="url(#tmAcc)"/>
+  <polygon points="408,218 446,240 408,262" fill="#FFFFFF"/>
+  <rect x="760" y="75" width="330" height="330" rx="20" fill="#090D16" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="795" y="115" width="120" height="14" rx="7" fill="#06B6D4"/>
+  <rect x="795" y="148" width="250" height="18" rx="6" fill="#F3F6FB" fill-opacity="0.85"/>
+  <rect x="795" y="182" width="210" height="12" rx="5" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="795" y="220" width="260" height="150" rx="14" fill="url(#tmAcc)" fill-opacity="0.18"/>
+  <rect x="110" y="430" width="980" height="130" rx="18" fill="#090D16" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <line x1="460" y1="430" x2="460" y2="560" stroke="#06B6D4" stroke-width="2.5"/>
+  <rect x="145" y="460" width="280" height="24" rx="7" fill="#8B5CF6" fill-opacity="0.75"/>
+  <rect x="440" y="460" width="340" height="24" rx="7" fill="#6366F1" fill-opacity="0.75"/>
+  <rect x="795" y="460" width="260" height="24" rx="7" fill="#EC4899" fill-opacity="0.65"/>
+  <rect x="190" y="502" width="840" height="24" rx="7" fill="#06B6D4" fill-opacity="0.55"/>
+</svg>

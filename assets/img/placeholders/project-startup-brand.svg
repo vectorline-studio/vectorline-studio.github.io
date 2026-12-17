@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#110C22"/>
+  <rect x="64" y="48" width="320" height="240" rx="18" fill="#111827" stroke="#8B5CF6" stroke-opacity="0.45"/>
+  <polygon points="224,92 276,182 172,182" fill="#8B5CF6"/>
+  <circle cx="224" cy="154" r="24" fill="#090D16" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="224" y="248" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="3">BRAND SYSTEM</text>
+  <rect x="408" y="48" width="328" height="112" rx="18" fill="#111827" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="430" y="70" width="60" height="68" rx="12" fill="#06B6D4"/>
+  <rect x="504" y="70" width="60" height="68" rx="12" fill="#8B5CF6"/>
+  <rect x="578" y="70" width="60" height="68" rx="12" fill="#EC4899"/>
+  <rect x="652" y="70" width="60" height="68" rx="12" fill="#F8FAFC"/>
+  <rect x="408" y="180" width="328" height="108" rx="18" fill="#111827" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <path d="M438 258 C490 258, 510 202, 572 202 C630 202, 650 242, 706 206" stroke="#06B6D4" stroke-width="3" fill="none"/>
+  <rect x="64" y="310" width="672" height="142" rx="18" fill="#111827" stroke="#FFFFFF" stroke-opacity="0.1"/>
+</svg>

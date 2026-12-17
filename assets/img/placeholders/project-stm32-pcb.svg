@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#05161A"/>
+  <rect x="64" y="44" width="672" height="412" rx="20" fill="#062229" stroke="#06B6D4" stroke-width="2" stroke-opacity="0.65"/>
+  <circle cx="96" cy="76" r="11" fill="#090D16" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="704" cy="76" r="11" fill="#090D16" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="96" cy="424" r="11" fill="#090D16" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="704" cy="424" r="11" fill="#090D16" stroke="#F59E0B" stroke-width="3"/>
+  <g stroke="#06B6D4" stroke-width="2.5" stroke-opacity="0.65" stroke-linecap="round">
+    <path d="M320 200 H220 L185 165 H130"/>
+    <path d="M320 220 H205 L175 190 H130"/>
+    <path d="M320 240 H195 L165 270 H130"/>
+    <path d="M320 260 H215 L180 295 H130"/>
+    <path d="M480 200 H580 L615 165 H670"/>
+    <path d="M480 220 H595 L625 190 H670"/>
+    <path d="M480 240 H605 L635 270 H670"/>
+    <path d="M480 260 H585 L620 295 H670"/>
+  </g>
+  <rect x="320" y="170" width="160" height="160" rx="10" fill="#111827" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="342" cy="192" r="5" fill="#06B6D4"/>
+  <text x="400" y="242" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">STM32F4</text>
+  <text x="400" y="266" text-anchor="middle" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="12">ARM CORTEX-M4</text>
+  <text x="150" y="79" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">ALTIUM DESIGNER • 4-LAYER PCB</text>
+</svg>

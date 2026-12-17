@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" fill="none">
+  <defs>
+    <linearGradient id="thBg" x1="0" y1="0" x2="1200" y2="627" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05161E"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="627" fill="url(#thBg)"/>
+  <g stroke="#06B6D4" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/>
+    <path d="M120 0V627M240 0V627M360 0V627M480 0V627M600 0V627M720 0V627M840 0V627M960 0V627M1080 0V627"/>
+  </g>
+  <rect x="140" y="75" width="920" height="477" rx="24" fill="#06232B" stroke="#06B6D4" stroke-width="2.5" stroke-opacity="0.65"/>
+  <g stroke="#06B6D4" stroke-width="3" stroke-opacity="0.7" stroke-linecap="round">
+    <path d="M490 250H330L280 200H190"/>
+    <path d="M490 290H310L260 240H190"/>
+    <path d="M490 330H310L260 380H190"/>
+    <path d="M490 370H330L280 420H190"/>
+    <path d="M710 250H870L920 200H1010"/>
+    <path d="M710 290H890L940 240H1010"/>
+    <path d="M710 330H890L940 380H1010"/>
+    <path d="M710 370H870L920 420H1010"/>
+  </g>
+  <rect x="490" y="203" width="220" height="220" rx="16" fill="#0B1220" stroke="#22D3EE" stroke-width="2.5"/>
+  <circle cx="520" cy="233" r="7" fill="#06B6D4"/>
+  <text x="600" y="305" text-anchor="middle" fill="#F3F6FB" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">STM32 / FPGA</text>
+  <text x="600" y="338" text-anchor="middle" fill="#22D3EE" font-family="JetBrains Mono, monospace" font-size="15">ALTIUM PCB HARDWARE</text>
+</svg>
