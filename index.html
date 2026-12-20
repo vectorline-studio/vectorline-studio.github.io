@@ -5,26 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
+  <!-- Backward-compatible redirect: ?mode=resume -> resume.html -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "resume") {
+        var m = params.get("member") || "sajjadi";
+        window.location.replace("./resume.html?member=" + encodeURIComponent(m));
+      }
+    })();
+  </script>
+
   <!-- Primary SEO Meta Tags -->
-  <title>استودیو سجادی | سید مهدی سجادی — مهندسی برق، توسعه وب و هوش مصنوعی، رسانه و گرافیک</title>
-  <meta id="meta-description" name="description" content="استودیوی ترکیبی فنی و خلاق به راهبری سید مهدی سجادی (دانشجوی مهندسی برق دانشگاه صنعتی اصفهان). طراحی PCB و سیستم‌های نهفته (STM32/FPGA)، توسعه وب و هوش مصنوعی، تدوین ویدئو، موشن‌گرافیک و هویت بصری با دو تیم اجرایی تخصصی." />
-  <meta name="keywords" content="سید مهدی سجادی, Seyyed Mahdi Sajjadi, مهندسی برق, دانشگاه صنعتی اصفهان, IUT, طراحی PCB, Altium Designer, STM32, FPGA, Verilog, طراحی سایت, هوش مصنوعی, تدوین ویدئو, موشن گرافیک, طراحی گرافیک, اصفهان" />
-  <meta name="author" content="Seyyed Mahdi Sajjadi | سید مهدی سجادی" />
+  <title>استودیو وکتورلاین | VectorLine Studio — مهندسی برق، وب و هوش مصنوعی، رسانه</title>
+  <meta id="meta-description" name="description" content="استودیو وکتورلاین (VectorLine Studio) — استودیوی ترکیبی مهندسی و خلاقیت با دو تیم اجرایی تخصصی: طراحی PCB و سیستم‌های نهفته (STM32/FPGA)، توسعه وب و هوش مصنوعی، تدوین ویدئو، موشن‌گرافیک و هویت بصری." />
+  <meta name="keywords" content="VectorLine Studio, استودیو وکتورلاین, مهندسی برق, طراحی PCB, Altium Designer, STM32, FPGA, Verilog, طراحی سایت, هوش مصنوعی, تدوین ویدئو, موشن گرافیک, طراحی گرافیک, اصفهان" />
+  <meta name="author" content="VectorLine Studio" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#090D16" id="meta-theme-color" />
+  <link rel="canonical" href="https://vectorline-studio.github.io/" />
 
   <!-- OpenGraph / Social Meta Tags -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vectorline-studio.github.io/" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta id="og-title" property="og:title" content="استودیو سجادی | سید مهدی سجادی — مهندسی برق، وب و رسانه" />
+  <meta id="og-title" property="og:title" content="استودیو وکتورلاین | VectorLine Studio" />
   <meta id="og-description" property="og:description" content="از طراحی مدار و کد تا روایت بصری برند شما. ارائه خدمات تخصصی سخت‌افزار، وب و هوش مصنوعی، تدوین و گرافیک توسط دو تیم اجرایی مجزا." />
-  <meta id="og-site-name" property="og:site_name" content="Sajjadi Studio | استودیو سجادی" />
+  <meta id="og-site-name" property="og:site_name" content="VectorLine Studio | استودیو وکتورلاین" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="twitter-title" name="twitter:title" content="استودیو سجادی | سید مهدی سجادی" />
-  <meta id="twitter-description" name="twitter:description" content="مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی، گرافیک و تدوین ویدئو — راهبر دو تیم اجرایی تخصصی." />
+  <meta id="twitter-title" name="twitter:title" content="استودیو وکتورلاین | VectorLine Studio" />
+  <meta id="twitter-description" name="twitter:description" content="مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی، گرافیک و تدوین ویدئو — دو تیم اجرایی تخصصی." />
 
   <!-- Favicon (Auto-upgrades to assets/img/brand/favicon.png if placed by owner) -->
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="./assets/img/placeholders/logo.svg" />
@@ -38,41 +51,37 @@
   <link rel="stylesheet" href="./assets/css/style.css" />
   <link rel="stylesheet" href="./assets/css/print.css" media="print" />
 
-  <!-- JSON-LD Structured Data (Person + ProfessionalService) -->
-  <script type="application/ld+json">
+  <!-- JSON-LD Structured Data (Organization + ProfessionalService) -->
+  <script id="json-ld-schema" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Person",
-        "@id": "#person",
-        "name": "Seyyed Mahdi Sajjadi",
-        "alternateName": "سید مهدی سجادی",
-        "jobTitle": "Electrical Engineer, Full-Stack Web & AI Developer, Graphic Designer & Video Editor",
-        "description": "Electrical Engineering undergraduate at Isfahan University of Technology (IUT), leading two specialized execution teams in Web/Media Production and Electrical Engineering/Hardware.",
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "Isfahan University of Technology (IUT)",
-          "alternateName": "دانشگاه صنعتی اصفهان"
+        "@type": "Organization",
+        "@id": "https://vectorline-studio.github.io/#organization",
+        "name": "VectorLine Studio",
+        "alternateName": "استودیو وکتورلاین",
+        "url": "https://vectorline-studio.github.io/",
+        "logo": "https://vectorline-studio.github.io/assets/img/placeholders/logo.svg",
+        "description": "Hybrid engineering and creative studio uniting electrical engineering/PCB hardware, web & AI software development, and visual media production.",
+        "founder": {
+          "@type": "Person",
+          "name": "Seyyed Mahdi Sajjadi",
+          "alternateName": "سید مهدی سجادی",
+          "url": "https://vectorline-studio.github.io/resume.html?member=sajjadi"
         },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Isfahan",
           "addressCountry": "IR"
-        },
-        "knowsAbout": [
-          "PCB Design", "Altium Designer", "STM32", "ARM Microcontrollers",
-          "FPGA", "Verilog", "Xilinx Vivado", "Web Development", "AI-Assisted Development",
-          "Python", "C++", "WordPress", "Video Editing", "Motion Graphics", "Graphic Design",
-          "Quantum Computing", "Qiskit"
-        ],
-        "knowsLanguage": ["fa", "en"]
+        }
       },
       {
         "@type": "ProfessionalService",
-        "@id": "#studio",
-        "name": "Sajjadi Studio | استودیو سجادی",
-        "founder": { "@id": "#person" },
+        "@id": "https://vectorline-studio.github.io/#service",
+        "name": "VectorLine Studio | استودیو وکتورلاین",
+        "provider": { "@id": "https://vectorline-studio.github.io/#organization" },
+        "url": "https://vectorline-studio.github.io/",
         "description": "Multi-disciplinary creative and engineering studio delivering hardware/PCB prototyping, custom web & AI software, video production, motion graphics, and brand identity.",
         "areaServed": ["Isfahan", "Iran", "Worldwide"],
         "serviceType": [
@@ -94,11 +103,12 @@
   </script>
 </head>
 
-<body data-view-mode="client">
+<body>
   <div class="draft-preview-banner" id="draft-preview-banner" hidden role="status">
     <span id="draft-preview-label">حالت پیش‌نمایش پیش‌نویس فعال است؛ این تغییرات هنوز منتشر نشده‌اند.</span>
     <button type="button" id="exit-draft-preview">خروج از پیش‌نمایش</button>
   </div>
+
   <!-- Top Scroll Progress Indicator -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
@@ -115,13 +125,13 @@
     <header class="site-header" id="site-header">
       <div class="container">
         <div class="header-bar">
-          <a href="#hero" class="brand" aria-label="Home">
+          <a href="#hero" class="brand" aria-label="VectorLine Studio Home">
             <span class="brand-mark" id="header-brand-mark">
-              <img src="./assets/img/placeholders/logo.svg" alt="Sajjadi Studio" width="28" height="28" />
+              <img src="./assets/img/placeholders/logo.svg" alt="VectorLine Studio" width="28" height="28" />
             </span>
             <span class="brand-text">
-              <span class="brand-title" id="brand-title">استودیو سجادی</span>
-              <span class="brand-sub" id="brand-sub">راهبر فنی: سید مهدی سجادی</span>
+              <span class="brand-title" id="brand-title">استودیو وکتورلاین</span>
+              <span class="brand-sub" id="brand-sub">مهندسی سخت‌افزار، وب و هوش مصنوعی، رسانه</span>
             </span>
           </a>
 
@@ -132,10 +142,10 @@
               <span id="lang-toggle-label">EN</span>
             </button>
             <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Theme"></button>
-            <button type="button" class="btn btn-secondary btn-sm header-pdf-btn" id="header-print-btn" aria-label="Download PDF Resume">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span class="btn-label" id="header-pdf-label">رزومه PDF</span>
-            </button>
+            <a href="./resume.html?member=sajjadi" class="btn btn-secondary btn-sm header-pdf-btn" id="header-resume-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+              <span class="btn-label" id="header-pdf-label">رزومه بنیان‌گذار</span>
+            </a>
             <a href="#contact" class="btn btn-primary btn-sm header-cta" id="header-cta">شروع پروژه</a>
             <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open Menu" aria-expanded="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -145,7 +155,7 @@
       </div>
     </header>
 
-    <!-- Main Content (Supports dynamic section priority in Recruiter Mode) -->
+    <!-- Main Studio Content -->
     <main id="main-content">
       <section class="hero-section" id="hero">
         <div class="container">
@@ -165,19 +175,16 @@
         <div class="container" id="portfolio-container"></div>
       </section>
 
-      <section class="section" id="skills">
-        <div class="container" id="skills-container"></div>
-      </section>
-
-      <section class="section" id="resume">
-        <div class="container" id="resume-container"></div>
+      <section class="section" id="team">
+        <div class="container" id="team-container"></div>
       </section>
 
       <section class="section" id="packages">
         <div class="container" id="packages-container"></div>
       </section>
 
-      <section class="section" id="testimonials">
+      <!-- Hidden automatically unless studio_settings.show_testimonials === true -->
+      <section class="section" id="testimonials" hidden>
         <div class="container" id="testimonials-container"></div>
       </section>
 
@@ -190,7 +197,7 @@
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer (Zero public admin links) -->
     <footer class="site-footer" id="site-footer"></footer>
   </div>
 
@@ -224,6 +231,26 @@
   <!-- Digital Business Card & QR Code Modal -->
   <div class="modal-backdrop" id="vcard-modal" role="dialog" aria-modal="true" aria-labelledby="vcard-modal-title" aria-hidden="true">
     <div class="modal-dialog" id="vcard-modal-dialog" style="max-width:640px"></div>
+  </div>
+
+  <!-- In-App A4 Resume Reader Modal (Mobile Telegram/Bale WebView Friendly) -->
+  <div class="a4-reader-backdrop" id="a4-reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="a4-reader-title" aria-hidden="true">
+    <div class="a4-reader-bar">
+      <div class="a4-reader-title-wrap">
+        <strong id="a4-reader-title">پیش‌نمایش استاندارد رزومه (A4)</strong>
+        <span id="a4-reader-hint">مناسب مطالعه داخل پیام‌رسان‌های بله، تلگرام و واتساپ</span>
+      </div>
+      <div class="a4-reader-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="a4-copy-summary-btn"></button>
+        <button type="button" class="btn btn-primary btn-sm" id="a4-print-btn"></button>
+        <button type="button" class="icon-btn" id="a4-close-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="a4-reader-scroll">
+      <article class="a4-sheet" id="a4-reader-sheet"></article>
+    </div>
   </div>
 
   <!-- Fullscreen Multi-Image & Certificate Lightbox -->
@@ -261,18 +288,15 @@
     </div>
   </div>
 
-  <!-- Hidden File Input for Local Avatar Preview -->
-  <input type="file" id="avatar-upload-input" accept="image/*" hidden />
-
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Dedicated Print-Ready A4 Executive Resume (Visible only on print) -->
+  <!-- Dedicated Print-Ready A4 Executive Resume (Visible only on @media print) -->
   <article id="print-resume" aria-hidden="true"></article>
 
-  <!-- Modular JavaScript -->
-  <!-- Legacy data is kept only as an offline fallback; JSON is the canonical source. -->
-  <script src="./assets/js/portfolio-data.js" defer></script>
-  <script src="./assets/js/app.js" defer></script>
+  <!-- Unified Config, Data Layer & Studio Engine -->
+  <script src="./assets/js/config.js" defer></script>
+  <script src="./assets/js/db-service.js" defer></script>
+  <script src="./assets/js/studio-app.js" defer></script>
 </body>
 </html>

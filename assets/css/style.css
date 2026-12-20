@@ -3638,3 +3638,478 @@ body.pitch-mode .pitch-exit-pill {
   .featured-gallery-caption { inset-inline: 42px; max-width: calc(100% - 84px); bottom: 9px; font-size: 10px; }
   .featured-gallery-thumb { flex-basis: 76px; width: 76px; height: 56px; }
 }
+
+/* ---------- 21. VectorLine Dual-Identity Platform Extensions ---------- */
+
+/* Pure Studio Hero Brand Card (no click-to-upload avatar) */
+.avatar-frame.is-static {
+  cursor: default;
+}
+.avatar-frame.is-static:hover .avatar-inner {
+  transform: none;
+}
+.studio-hero-visual-card {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.08), rgba(139, 92, 246, 0.1));
+  aspect-ratio: 16 / 10;
+  position: relative;
+}
+.studio-hero-visual-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.studio-hero-emblem {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  padding: 12px;
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.14), rgba(139, 92, 246, 0.14));
+  border: 1px solid var(--accent-cyan-border);
+  box-shadow: var(--shadow-glow-cyan);
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+}
+.studio-hero-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Founders & Team Members Directory (index.html) */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.members-grid.single-member {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+.member-dir-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 30px);
+  height: 100%;
+}
+.member-dir-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.member-dir-avatar {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--accent-cyan-border);
+  background: var(--bg-subtle);
+  box-shadow: var(--shadow-glow-cyan);
+}
+.member-dir-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.member-dir-info {
+  flex: 1;
+  min-width: 190px;
+}
+.member-dir-name {
+  font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+  font-weight: 800;
+  margin-block-start: 6px;
+}
+.member-dir-role {
+  font-size: 13px;
+  color: var(--accent-cyan-bright);
+  font-weight: 600;
+  margin-block-start: 3px;
+}
+.member-dir-bio {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.member-dir-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.member-dir-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: auto;
+  padding-block-start: 4px;
+}
+
+/* Standalone Resume Page (resume.html) */
+.resume-topbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan-bright);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.2s var(--ease-out), background 0.2s var(--ease-out);
+  white-space: nowrap;
+}
+.resume-topbar-back svg {
+  width: 14px;
+  height: 14px;
+}
+.resume-topbar-back:hover {
+  transform: translateY(-1px);
+  background: rgba(6, 182, 212, 0.2);
+}
+
+.resume-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.78fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.resume-hero-main {
+  padding: clamp(24px, 3.8vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+.resume-hero-side {
+  padding: clamp(22px, 3vw, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 14px;
+}
+.resume-member-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-block-end: 18px;
+}
+.switcher-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.switcher-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.2s var(--ease-out);
+}
+.switcher-pill:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+.switcher-pill.active {
+  border-color: var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan-bright);
+}
+.switcher-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* T-Shaped Multidisciplinary System Builder Card */
+.tshaped-card {
+  padding: clamp(24px, 3.6vw, 36px);
+  position: relative;
+  overflow: hidden;
+}
+.tshaped-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-block-end: 20px;
+}
+.tshaped-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  margin-block-start: 6px;
+}
+.tshaped-summary {
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 78ch;
+  line-height: 1.85;
+  margin-block-start: 8px;
+}
+.tshaped-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tshaped-pillar {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+.tshaped-pillar:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan-border);
+}
+.tshaped-pillar.violet:hover {
+  border-color: var(--accent-violet-border);
+}
+.tshaped-pillar h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.tshaped-pillar p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* Member Not Found Card */
+.notfound-card {
+  max-width: 620px;
+  margin: 48px auto;
+  padding: clamp(28px, 5vw, 48px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.notfound-code {
+  font: 800 clamp(3.5rem, 12vw, 6rem)/1 var(--font-en);
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* In-App A4 Resume Reader Modal (Telegram / Bale / WhatsApp WebView Friendly) */
+.a4-reader-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  background: rgba(5, 8, 15, 0.86);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), visibility 0.25s var(--ease-out);
+}
+.a4-reader-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.a4-reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px clamp(14px, 3vw, 28px);
+  background: rgba(11, 17, 30, 0.96);
+  border-bottom: 1px solid var(--border-hover);
+  color: #F3F6FB;
+}
+.a4-reader-title-wrap strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+.a4-reader-title-wrap span {
+  display: block;
+  font-size: 11px;
+  color: #94A3B8;
+}
+.a4-reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.a4-reader-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(14px, 3vw, 32px) clamp(10px, 2vw, 24px) 40px;
+  -webkit-overflow-scrolling: touch;
+}
+.a4-sheet {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 14px;
+  padding: clamp(20px, 4vw, 44px);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.72);
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: start;
+}
+.a4-sheet .pr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-block-end: 14px;
+  border-block-end: 2px solid #0891B2;
+  margin-block-end: 16px;
+}
+.a4-sheet .pr-name {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  color: #0B1220;
+  line-height: 1.2;
+}
+.a4-sheet .pr-headline {
+  font-size: 12.5px;
+  color: #0891B2;
+  font-weight: 700;
+  margin-block-start: 4px;
+}
+.a4-sheet .pr-location {
+  font-size: 11.5px;
+  color: #475569;
+  margin-block-start: 3px;
+}
+.a4-sheet .pr-contacts {
+  font-size: 11.5px;
+  color: #334155;
+  text-align: end;
+  line-height: 1.7;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.a4-sheet .pr-section {
+  margin-block-end: 16px;
+}
+.a4-sheet .pr-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0B1220;
+  padding-block-end: 4px;
+  border-block-end: 1px solid #CBD5E1;
+  margin-block-end: 9px;
+}
+.a4-sheet .pr-summary {
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.75;
+}
+.a4-sheet .pr-item {
+  margin-block-end: 10px;
+}
+.a4-sheet .pr-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.a4-sheet .pr-item-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.a4-sheet .pr-item-date {
+  font-size: 11px;
+  color: #0891B2;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.a4-sheet .pr-item-sub {
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 600;
+}
+.a4-sheet .pr-bullets {
+  margin-block-start: 4px;
+  padding-inline-start: 18px;
+  list-style: disc;
+  font-size: 12px;
+  color: #334155;
+}
+.a4-sheet .pr-skills-grid,
+.a4-sheet .pr-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+.a4-sheet .pr-skill-row {
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.6;
+}
+.a4-sheet .pr-skill-row strong {
+  color: #0F172A;
+}
+.a4-sheet .pr-footer {
+  margin-block-start: 16px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid #E2E8F0;
+  font-size: 11px;
+  color: #64748B;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 920px) {
+  .resume-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .tshaped-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .a4-sheet .pr-skills-grid,
+  .a4-sheet .pr-two-col {
+    grid-template-columns: 1fr;
+  }
+  .a4-sheet .pr-contacts {
+    text-align: start;
+  }
+  .a4-reader-actions .btn {
+    font-size: 11.5px;
+    padding: 7px 11px;
+  }
+}

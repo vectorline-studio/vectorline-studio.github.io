@@ -19,6 +19,11 @@ html, body {
 .mobile-drawer,
 .mobile-drawer-backdrop,
 .modal-backdrop,
+.lightbox-backdrop,
+.cmd-backdrop,
+.a4-reader-backdrop,
+.draft-preview-banner,
+.pitch-exit-pill,
 .toast {
   display: none !important;
 }
