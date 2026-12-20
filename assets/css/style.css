@@ -3683,12 +3683,22 @@ body.pitch-mode .pitch-exit-pill {
 /* Founders & Team Members Directory (index.html) */
 .members-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 .members-grid.single-member {
   grid-template-columns: minmax(0, 780px);
   justify-content: center;
+}
+@media (max-width: 1080px) {
+  .members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .members-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .member-dir-card {
   display: flex;
@@ -4111,5 +4121,305 @@ body.pitch-mode .pitch-exit-pill {
   .a4-reader-actions .btn {
     font-size: 11.5px;
     padding: 7px 11px;
+  }
+}
+
+/* ---------- 22. Executive Resume Redesign (v2.2) ---------- */
+
+/* 3-Card Quick Highlights / Key Facts Strip */
+.resume-highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-block-start: 18px;
+}
+.resume-highlight-card {
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.resume-highlight-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan-bright);
+}
+.resume-highlight-icon.violet {
+  border-color: var(--accent-violet-border);
+  background: var(--accent-violet-soft);
+  color: var(--accent-violet-bright);
+}
+.resume-highlight-icon.emerald {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: var(--accent-emerald-soft);
+  color: #34d399;
+}
+.resume-highlight-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.resume-highlight-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.resume-highlight-val {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-block-start: 2px;
+}
+
+/* Sticky Section Sub-Navigation Jump Bar */
+.resume-jump-wrap {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 25;
+  margin-block: 10px 2px;
+  padding-inline: 16px;
+  display: flex;
+  justify-content: center;
+}
+.resume-jump-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hover);
+  background: var(--bg-elevated-strong);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+}
+.resume-jump-bar::-webkit-scrollbar {
+  display: none;
+}
+.jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.jump-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+.jump-link.active {
+  color: #fff;
+  background: var(--accent-grad);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+/* Squircle Portrait Frame on Resume Hero */
+.resume-squircle-frame {
+  width: min(100%, 210px);
+  aspect-ratio: 1 / 1;
+  border-radius: 30px;
+  padding: 4px;
+  background: var(--accent-grad);
+  box-shadow: var(--shadow-glow-cyan);
+  margin-inline: auto;
+}
+.resume-squircle-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--bg-elevated-solid);
+}
+.resume-squircle-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Glowing Vertical Accent Rail Timeline */
+.exec-timeline-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-inline-start: 28px;
+}
+.exec-timeline-rail::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 9px;
+  width: 2px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #06B6D4 0%, #8B5CF6 52%, #10B981 100%);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+}
+.exec-tl-item {
+  position: relative;
+  padding: 20px 22px;
+}
+.exec-tl-node {
+  position: absolute;
+  top: 26px;
+  inset-inline-start: -26px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--bg-canvas);
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.25), 0 0 14px rgba(6, 182, 212, 0.5);
+}
+.exec-tl-item.type-work .exec-tl-node {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25), 0 0 14px rgba(16, 185, 129, 0.5);
+}
+.exec-tl-item.type-org .exec-tl-node,
+.exec-tl-item.type-media .exec-tl-node {
+  background: var(--accent-violet);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25), 0 0 14px rgba(139, 92, 246, 0.5);
+}
+.exec-tl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+  color: var(--accent-cyan-bright);
+}
+.exec-tl-item.type-work .exec-tl-badge {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: var(--accent-emerald-soft);
+  color: #34d399;
+}
+.exec-tl-item.type-org .exec-tl-badge,
+.exec-tl-item.type-media .exec-tl-badge {
+  border-color: var(--accent-violet-border);
+  background: var(--accent-violet-soft);
+  color: var(--accent-violet-bright);
+}
+
+/* 3-Segment Visual Mastery Dots for Skills */
+.mastery-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-inline-start: 4px;
+}
+.mastery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  opacity: 0.38;
+}
+.mastery-dot.on.advanced {
+  background: var(--accent-cyan-bright);
+  opacity: 1;
+  box-shadow: 0 0 6px rgba(34, 211, 238, 0.6);
+}
+.mastery-dot.on.intermediate {
+  background: var(--accent-violet-bright);
+  opacity: 1;
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.55);
+}
+.mastery-dot.on.familiar {
+  background: var(--accent-emerald);
+  opacity: 1;
+}
+
+/* Certificate Thumbnail Grid */
+.certs-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.cert-thumb-card {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  overflow: hidden;
+  padding: 0;
+  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out);
+  cursor: pointer;
+}
+.cert-thumb-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-violet-border);
+}
+.cert-thumb-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #080d18;
+  border-bottom: 1px solid var(--border-hairline);
+  position: relative;
+}
+.cert-thumb-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease-out);
+}
+.cert-thumb-card:hover .cert-thumb-media img {
+  transform: scale(1.04);
+}
+.cert-thumb-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+/* Member Switcher Pill Bar Active State */
+.resume-member-switcher.top-bar-pill {
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  margin-block-end: 18px;
+}
+.switcher-pill.active {
+  background: var(--accent-grad);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+@media (max-width: 980px) {
+  .certs-thumb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .resume-highlights-strip {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .certs-thumb-grid {
+    grid-template-columns: 1fr;
+  }
+  .resume-member-switcher.top-bar-pill {
+    border-radius: var(--radius-lg);
+  }
+  .exec-timeline-rail {
+    padding-inline-start: 22px;
+  }
+  .exec-tl-node {
+    inset-inline-start: -20px;
   }
 }

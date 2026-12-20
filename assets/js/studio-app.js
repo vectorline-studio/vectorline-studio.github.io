@@ -148,7 +148,7 @@
     document.getElementById("drawer-links").innerHTML = nav.map(item =>
       `<a href="${esc(item.href)}" class="drawer-link">${esc(t(item))}</a>`
     ).join("");
-    document.getElementById("drawer-print-btn").innerHTML = `${ICONS.download}<span>${esc(t(ui.drawerPrint))}</span>`;
+    document.getElementById("drawer-print-btn").innerHTML = `${ICONS.users}<span>${esc(t(ui.drawerPrint))}</span>`;
     document.getElementById("drawer-cta").textContent = t(ui.drawerCta);
 
     const dock = ui.dock || [];
@@ -224,10 +224,10 @@
               ${ICONS.send}
               <span>${esc(t(ui.heroCtaSecondary))}</span>
             </a>
-            ${founder ? `<a href="./resume.html?member=${encodeURIComponent(founder.slug)}" class="btn btn-ghost btn-sm">
-              ${ICONS.userCheck}
+            <a href="#team" class="btn btn-ghost btn-sm">
+              ${ICONS.users}
               <span>${esc(t(ui.heroCtaPdf))}</span>
-            </a>` : ""}
+            </a>
           </div>
         </div>
         <div class="hero-meta-strip">
@@ -524,7 +524,7 @@
     }).join("");
   }
 
-  /* ---------------- Founders & Team Members Directory ---------------- */
+  /* ---------------- Co-Equal Core Team Directory (3-Column Grid) ---------------- */
   function renderTeamDirectory() {
     const s = S.ui.sections.team;
     const teamMembers = DB.getStudioTeamMembers(DATA);
@@ -535,18 +535,18 @@
     }
     if (sec) sec.hidden = false;
 
-    const cards = teamMembers.map(m => {
-      const isFounder = m.role_type === "super_admin";
-      const topSkills = (m.skills || []).flatMap(g => (g.items || []).map(i => i.name)).slice(0, 5);
+    const tones = ["glow-dual", "glow-violet", ""];
+    const cards = teamMembers.map((m, idx) => {
+      const topSkills = (m.skills || []).flatMap(g => (g.items || []).map(i => i.name)).slice(0, 4);
       const mc = m.contact || {};
       return `
-        <article class="glass-card glow-card ${isFounder ? "glow-dual" : "glow-violet"} member-dir-card reveal">
+        <article class="glass-card glow-card ${tones[idx % 3]} member-dir-card reveal">
           <div class="member-dir-head">
             <div class="member-dir-avatar">
               <img ${smartImgAttrs(m.avatar_url, [m.fallback_avatar || "assets/img/placeholders/avatar.svg"])} alt="${esc(t(m.name))}" loading="lazy" decoding="async" />
             </div>
             <div class="member-dir-info">
-              <span class="tag-pill">${esc(t(isFounder ? s.founderBadge : s.memberBadge))}</span>
+              <span class="tag-pill">${esc(t(s.memberBadge))}</span>
               <h3 class="member-dir-name">${esc(t(m.name))}</h3>
               <p class="member-dir-role">${esc(t(m.studio_role || m.headline))}</p>
             </div>
@@ -560,10 +560,10 @@
               <span>${esc(t(s.viewResumeBtn))}</span>
               ${ICONS.arrow}
             </a>
-            ${isFounder ? `<button type="button" class="btn btn-secondary btn-sm" data-open-a4="${esc(m.slug)}">
+            <button type="button" class="btn btn-secondary btn-sm" data-open-a4="${esc(m.slug)}">
               ${ICONS.file}
-              <span>${esc(t(S.ui.resumePage?.viewA4Btn))}</span>
-            </button>` : ""}
+              <span>A4</span>
+            </button>
             ${mc.github ? `<a href="${esc(mc.github)}" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">${ICONS.github}</a>` : ""}
             ${mc.linkedin ? `<a href="${esc(mc.linkedin)}" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">${ICONS.linkedin}</a>` : ""}
           </div>
@@ -1326,9 +1326,9 @@
     });
     items.push(
       {
-        type: "action", label: isFa ? "پیش‌نمایش رزومه A4 بنیان‌گذار" : "Founder A4 Resume Reader", sub: "In-App PDF Reader",
-        keywords: "pdf print resume رزومه چاپ دانلود",
-        run: () => { closeCommandPalette(); const f = getFounder(); if (f) openA4Reader(f.slug); }
+        type: "action", label: isFa ? "مشاهده رزومه اعضای تیم" : "Browse Team Resumes", sub: "Core Team Directory",
+        keywords: "pdf print resume team رزومه اعضا تیم",
+        run: () => { closeCommandPalette(); document.getElementById("team")?.scrollIntoView({ behavior: "smooth" }); }
       },
       {
         type: "action", label: t(S.ui.viewModes?.vcardBtn), sub: "QR Code + .vcf",
@@ -1431,8 +1431,7 @@
           <span>${esc(t(f.rights))}</span>
           <div class="footer-utils">
             <button type="button" class="btn btn-secondary btn-sm" id="toggle-pitch-btn">${ICONS.monitor}<span>${esc(t(f.pitchBtn))}</span></button>
-            ${founder ? `<a href="./resume.html?member=${encodeURIComponent(founder.slug)}" class="btn btn-secondary btn-sm">${ICONS.userCheck}<span>${esc(t(f.founderResumeBtn))}</span></a>` : ""}
-            ${founder ? `<button type="button" class="btn btn-secondary btn-sm" data-open-a4="${esc(founder.slug)}">${ICONS.file}<span>${esc(t(f.printBtn))}</span></button>` : ""}
+            <a href="#team" class="btn btn-secondary btn-sm">${ICONS.users}<span>${esc(t(f.teamResumeBtn || f.founderResumeBtn))}</span></a>
           </div>
         </div>
       </div>
@@ -1539,6 +1538,7 @@
   function bindEvents() {
     document.addEventListener("click", async (e) => {
       if (e.target.closest("#exit-draft-preview")) {
+        DB.disableLiveDraftPreview();
         const url = new URL(window.location.href);
         url.searchParams.delete("preview");
         window.location.replace(url.href);
@@ -1579,8 +1579,7 @@
       if (a4Btn) { openA4Reader(a4Btn.getAttribute("data-open-a4")); return; }
       if (e.target.closest("#drawer-print-btn")) {
         setDrawer(false);
-        const f = getFounder();
-        if (f) openA4Reader(f.slug);
+        document.getElementById("team")?.scrollIntoView({ behavior: "smooth" });
         return;
       }
       if (e.target.closest("#a4-close-btn") || e.target.id === "a4-reader-backdrop") { closeA4Reader(); return; }

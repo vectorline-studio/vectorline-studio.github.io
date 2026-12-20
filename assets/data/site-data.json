@@ -7,8 +7,8 @@
       "en": "VectorLine Studio"
     },
     "brand_subtitle": {
-      "fa": "مهندسی سخت‌افزار، وب و هوش مصنوعی، رسانه",
-      "en": "Hardware, Web/AI & Creative Studio"
+      "fa": "تیم ترکیبی مهندسی، وب و هوش مصنوعی، و رسانه",
+      "en": "Engineering, Web/AI & Creative Collective"
     },
     "tagline": {
       "fa": "از طراحی مدار و کد تا روایت بصری برند شما",
@@ -19,8 +19,8 @@
       "en": "From <span class='grad-text'>Circuit &amp; Code</span> to Your Brand’s Visual Story"
     },
     "hero_lead": {
-      "fa": "استودیو وکتورلاین یک استودیوی ترکیبی مهندسی و خلاقیت است. ما با تکیه بر دو تیم اجرایی تخصصی، پروژه‌های سخت‌افزار و الکترونیک، وب‌سایت و نرم‌افزارهای مبتنی بر هوش مصنوعی، و تولید محتوای رسانه‌ای را یکپارچه از ایده تا تحویل نهایی اجرا می‌کنیم.",
-      "en": "VectorLine Studio is a hybrid engineering and creative studio. Backed by two dedicated execution teams, we deliver hardware & electronics, AI-accelerated web/software, and high-impact visual media — seamlessly from concept to launch."
+      "fa": "استودیو وکتورلاین (VectorLine Studio) یک جمع تخصصی سه نفره در تلاقی مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی، و تولید محتوای بصری است. ما با تکیه بر دو تیم اجرایی، پروژه‌ها را یکپارچه از ایده و طراحی تا تحویل نهایی اجرا می‌کنیم.",
+      "en": "VectorLine Studio is a multidisciplinary three-member collective uniting electrical engineering & hardware, AI-accelerated web/software development, and visual media production — delivering cohesive projects from concept to launch."
     },
     "show_testimonials": false,
     "team_capacity": {
@@ -47,24 +47,34 @@
     },
     "typing_roles": {
       "fa": [
-        "استودیوی مهندسی برق، PCB و سخت‌افزار",
+        "کالکتیو تخصصی مهندسی، وب و رسانه",
+        "مهندسی برق، طراحی PCB و سیستم‌های نهفته",
         "توسعه سریع وب، نرم‌افزار و هوش مصنوعی",
-        "تولید ویدئو، موشن‌گرافیک و هویت بصری",
-        "دو تیم اجرایی تخصصی زیر یک راهبری واحد"
+        "تولید ویدئو، موشن‌گرافیک و هویت بصری"
       ],
       "en": [
-        "Electrical Engineering, PCB & Hardware Studio",
+        "Multidisciplinary Engineering, Web & Media Collective",
+        "Electrical Engineering, PCB & Embedded Systems",
         "Rapid Web, Software & AI Development",
-        "Video Editing, Motion Graphics & Brand Identity",
-        "Two Specialized Execution Teams, One Studio"
+        "Video Editing, Motion Graphics & Brand Identity"
       ]
     },
     "about": {
       "bio": {
-        "fa": "استودیو وکتورلاین با هدف پر کردن شکاف میان مهندسی دقیق سخت‌افزار، توسعه چابک وب و نرم‌افزارهای مبتنی بر هوش مصنوعی، و هنر روایت بصری شکل گرفته است. بسیاری از کسب‌وکارها و استارت‌آپ‌ها برای ساخت محصول سخت‌افزاری، طراحی وب‌سایت، تولید محتوا و برندینگ مجبور به همکاری با چندین پیمانکار ناهماهنگ هستند؛ ما با ساختار دو تیم اجرایی مجزا (تیم وب، رسانه و تولید دیجیتال و تیم مهندسی برق و سخت‌افزار) تمام این مسیر را با یک استاندارد واحد، زمان‌بندی شفاف و مستندات کامل اجرا می‌کنیم.",
-        "en": "VectorLine Studio bridges the gap between rigorous hardware engineering, agile AI-assisted web/software development, and high-impact visual storytelling. Instead of juggling fragmented contractors for PCBs, websites, branding, and video production, startups and businesses partner with our two specialized execution teams under unified technical direction — delivering cohesive, documented, launch-ready results."
+        "fa": "استودیو وکتورلاین با همکاری هم‌سطح سه متخصص در حوزه‌های مهندسی برق، توسعه نرم‌افزار و وب مبتنی بر هوش مصنوعی، و تولید محتوای بصری شکل گرفته است. به‌جای همکاری پراکنده با چندین پیمانکار، کارفرمایان و استارت‌آپ‌ها پروژه‌های خود را با هماهنگی مستقیم هسته مرکزی وکتورلاین و دو تیم اجرایی تخصصی (تیم وب و رسانه و تیم سخت‌افزار و الکترونیک) با یک استاندارد واحد، زمان‌بندی شفاف و مستندات کامل تحویل می‌گیرند.",
+        "en": "VectorLine Studio brings together three co-equal specialists across electrical engineering, AI-assisted web & software development, and visual media production. Instead of managing fragmented contractors, clients collaborate directly with our core collective and two execution teams under one cohesive standard, transparent schedule, and complete documentation."
       },
       "facts": [
+        {
+          "label": {
+            "fa": "هسته مرکزی",
+            "en": "Core Collective"
+          },
+          "value": {
+            "fa": "۳ عضو هم‌تراز",
+            "en": "3 Co-Equal Members"
+          }
+        },
         {
           "label": {
             "fa": "ساختار اجرایی",
@@ -73,16 +83,6 @@
           "value": {
             "fa": "۲ تیم تخصصی مجزا",
             "en": "2 Dedicated Teams"
-          }
-        },
-        {
-          "label": {
-            "fa": "دپارتمان‌ها",
-            "en": "Departments"
-          },
-          "value": {
-            "fa": "۳ حوزه کلیدی",
-            "en": "3 Core Pillars"
           }
         },
         {
@@ -864,8 +864,8 @@
         },
         {
           "href": "#team",
-          "fa": "بنیان‌گذار و اعضا",
-          "en": "Founders & Team"
+          "fa": "اعضای تیم",
+          "en": "Core Team"
         },
         {
           "href": "#packages",
@@ -900,7 +900,7 @@
         {
           "href": "#team",
           "icon": "award",
-          "fa": "تیم ما",
+          "fa": "اعضا",
           "en": "Team"
         },
         {
@@ -911,8 +911,8 @@
         }
       ],
       "headerPdf": {
-        "fa": "رزومه بنیان‌گذار",
-        "en": "Founder Resume"
+        "fa": "رزومه اعضا",
+        "en": "Team Resumes"
       },
       "headerCta": {
         "fa": "شروع پروژه",
@@ -923,8 +923,8 @@
         "en": "Quick Navigation"
       },
       "drawerPrint": {
-        "fa": "مشاهده / دانلود رزومه بنیان‌گذار",
-        "en": "View / Download Founder Resume"
+        "fa": "مشاهده رزومه اعضای تیم",
+        "en": "Explore Team Resumes"
       },
       "drawerCta": {
         "fa": "شروع پروژه / مشاوره",
@@ -939,8 +939,8 @@
         "en": "Request a Quote"
       },
       "heroCtaPdf": {
-        "fa": "رزومه سید مهدی سجادی",
-        "en": "Founder's Resume"
+        "fa": "آشنایی با اعضای تیم",
+        "en": "Meet the Team"
       },
       "avatarHint": {
         "fa": "پیش‌نمایش عکس شما",
@@ -1251,28 +1251,28 @@
         },
         "team": {
           "eyebrow": {
-            "fa": "FOUNDERS & TEAM",
-            "en": "FOUNDERS & TEAM"
+            "fa": "VECTORLINE CORE TEAM",
+            "en": "VECTORLINE CORE TEAM"
           },
           "title": {
-            "fa": "بنیان‌گذار و اعضای تیم وکتورلاین",
-            "en": "Founders & Team Members"
+            "fa": "اعضای تیم وکتورلاین",
+            "en": "VectorLine Core Team"
           },
           "subtitle": {
-            "fa": "آشنایی با راهبری فنی و متخصصانی که پروژه‌های سخت‌افزار، وب/هوش مصنوعی و رسانه استودیو وکتورلاین را به نتیجه می‌رسانند.",
-            "en": "Meet the technical leadership and specialists behind VectorLine Studio’s hardware, web/AI, and visual media projects."
+            "fa": "استودیو وکتورلاین حاصل همکاری هم‌سطح سه عضو متخصص است. برای مشاهده سوابق، مهارت‌ها و رزومه A4 هر عضو وارد صفحه اختصاصی او شوید.",
+            "en": "VectorLine Studio is a co-equal collective of three core members. Open any member’s dedicated page to inspect their experience, skills, and A4 resume."
           },
           "viewResumeBtn": {
-            "fa": "مشاهده رزومه کامل",
+            "fa": "مشاهده رزومه اختصاصی",
             "en": "View Full Resume"
           },
-          "founderBadge": {
-            "fa": "بنیان‌گذار و راهبر فنی",
-            "en": "Founder & Tech Lead"
-          },
           "memberBadge": {
-            "fa": "عضو تیم وکتورلاین",
-            "en": "Team Member"
+            "fa": "عضو اصلی وکتورلاین",
+            "en": "Core Member"
+          },
+          "founderBadge": {
+            "fa": "عضو اصلی وکتورلاین",
+            "en": "Core Member"
           }
         }
       },
@@ -1400,16 +1400,16 @@
       },
       "footer": {
         "desc": {
-          "fa": "استودیو وکتورلاین (VectorLine Studio) — استودیوی ترکیبی مهندسی برق، توسعه وب و هوش مصنوعی، و تولید محتوای بصری با دو تیم اجرایی تخصصی.",
-          "en": "VectorLine Studio — Hybrid electrical engineering, web & AI software, and visual media studio powered by two specialized execution teams."
+          "fa": "استودیو وکتورلاین (VectorLine Studio) — جمع تخصصی مهندسی برق، توسعه وب و هوش مصنوعی، و تولید محتوای بصری با همکاری هم‌تراز سه عضو اصلی.",
+          "en": "VectorLine Studio — Co-equal multidisciplinary collective spanning electrical engineering, web & AI development, and visual media production."
         },
         "rights": {
           "fa": "© ۱۴۰۴–۱۴۰۵ — تمامی حقوق برای استودیو وکتورلاین (VectorLine Studio) محفوظ است.",
           "en": "© 2025–2026 VectorLine Studio. All rights reserved."
         },
-        "founderResumeBtn": {
-          "fa": "رزومه بنیان‌گذار",
-          "en": "Founder Resume"
+        "teamResumeBtn": {
+          "fa": "رزومه اعضای تیم",
+          "en": "Team Resumes"
         },
         "pitchBtn": {
           "fa": "حالت ارائه (Pitch Mode)",
@@ -1420,8 +1420,8 @@
           "en": "Exit Presentation Mode"
         },
         "printBtn": {
-          "fa": "چاپ / پیش‌نمایش رزومه A4",
-          "en": "A4 Resume Preview / PDF"
+          "fa": "پیش‌نمایش رزومه A4",
+          "en": "A4 Resume Preview"
         }
       },
       "toasts": {
@@ -1476,8 +1476,8 @@
           "en": "Back to VectorLine Studio"
         },
         "viewA4Btn": {
-          "fa": "مشاهده / دانلود رزومه (PDF)",
-          "en": "View / Download Resume (PDF)"
+          "fa": "مشاهده و دانلود رزومه A4",
+          "en": "View & Download A4 Resume"
         },
         "copyLinkBtn": {
           "fa": "کپی لینک مستقیم رزومه",
@@ -1496,7 +1496,7 @@
           "en": "Print / Save PDF"
         },
         "copySummaryBtn": {
-          "fa": "کپی خلاصه رزومه برای ارسال به مدیر",
+          "fa": "کپی خلاصه مدیریتی",
           "en": "Copy Executive Summary"
         },
         "readerTitle": {
@@ -1504,20 +1504,20 @@
           "en": "Executive A4 Resume Preview"
         },
         "readerHint": {
-          "fa": "مناسب مطالعه مستقیم داخل پیام‌رسان‌های بله، تلگرام و واتساپ — برای ذخیره فایل PDF از دکمه چاپ استفاده کنید.",
-          "en": "Readable directly inside Bale, Telegram & WhatsApp WebViews — use Print to export a crisp A4 PDF."
+          "fa": "مناسب مطالعه مستقیم داخل پیام‌رسان‌های بله، تلگرام و واتساپ — برای ذخیره PDF از دکمه چاپ استفاده کنید.",
+          "en": "Readable directly inside Bale, Telegram & WhatsApp WebViews — tap Print to save a crisp A4 PDF."
         },
         "selectedProjectsTitle": {
-          "fa": "پروژه‌های منتخب",
-          "en": "Selected Projects"
+          "fa": "نمونه کارهای مرتبط",
+          "en": "Contributed & Related Projects"
         },
         "selectedProjectsSub": {
-          "fa": "مطالعات موردی اجراشده یا راهبری‌شده توسط این عضو — برای جزئیات کامل و گالری کلیک کنید.",
-          "en": "Case studies led or contributed by this member — click any card for full details & gallery."
+          "fa": "پروژه‌های مرتبط با تخصص این عضو — برای مشاهده گالری، ویدئو و جزئیات کامل کلیک کنید.",
+          "en": "Selected case studies connected to this member — click any card for gallery, video & details."
         },
         "switcherLabel": {
-          "fa": "سایر اعضای تیم وکتورلاین:",
-          "en": "Other VectorLine Members:"
+          "fa": "اعضای استودیو وکتورلاین:",
+          "en": "VectorLine Members:"
         },
         "notFoundTitle": {
           "fa": "رزومه عضو مورد نظر یافت نشد",
@@ -1526,6 +1526,10 @@
         "notFoundDesc": {
           "fa": "شناسه واردشده در فهرست رزومه‌های عمومی استودیو وکتورلاین موجود نیست یا هنوز منتشر نشده است.",
           "en": "The requested member slug was not found or has not been published yet."
+        },
+        "sharedProjectsBadge": {
+          "fa": "پروژه مشترک استودیو",
+          "en": "Shared Studio Work"
         }
       }
     }
@@ -1583,7 +1587,7 @@
         ]
       },
       "role": {
-        "fa": "طراح و توسعه‌دهنده وب (راهبر فنی)",
+        "fa": "طراح و توسعه‌دهنده وب (عضو تیم فنی)",
         "en": "Lead Web Designer & Developer"
       },
       "team": {
@@ -1981,23 +1985,23 @@
         "en": "SMS"
       },
       "headline": {
-        "fa": "مهندس برق، توسعه‌دهنده وب و هوش مصنوعی، طراح گرافیک و تدوینگر | بنیان‌گذار استودیو وکتورلاین",
-        "en": "Electrical Engineer, Web & AI Developer, Graphic Designer & Video Editor | Founder of VectorLine Studio"
+        "fa": "مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی | عضو اصلی استودیو وکتورلاین",
+        "en": "Electrical Engineering, Hardware, Web & AI Development | VectorLine Studio Core Member"
       },
       "studio_role": {
-        "fa": "بنیان‌گذار و راهبر فنی دو تیم اجرایی (سخت‌افزار + وب/رسانه)",
-        "en": "Founder & Technical Lead (Hardware + Web/Media Teams)"
+        "fa": "مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی",
+        "en": "Electrical Engineering, Web & AI Development"
       },
       "university_badge": {
         "fa": "مهندسی برق • دانشگاه صنعتی اصفهان (IUT)",
         "en": "Electrical Engineering • IUT"
       },
       "availability": {
-        "fa": "آماده همکاری، پروژه‌های تخصصی و استخدام پاره/تمام‌وقت",
-        "en": "Open to Strategic Projects & Engineering Roles"
+        "fa": "آماده همکاری و پروژه‌های تخصصی",
+        "en": "Open for Projects & Collaboration"
       },
       "location": {
-        "fa": "اصفهان، ایران (امکان همکاری حضوری و ریموت سراسری)",
+        "fa": "اصفهان، ایران (همکاری حضوری و ریموت سراسری)",
         "en": "Isfahan, Iran (On-site & Remote Worldwide)"
       },
       "location_short": {
@@ -2005,12 +2009,12 @@
         "en": "Isfahan, Iran • On-site & Remote"
       },
       "avatar_url": "assets/img/members/sajjadi/avatar.jpg",
-      "fallback_avatar": "assets/img/placeholders/avatar.svg",
+      "fallback_avatar": "assets/img/placeholders/avatar-sajjadi.svg",
       "hero_visual": "assets/img/profile/hero-visual.jpg",
       "fallback_hero_visual": "assets/img/placeholders/hero-visual.svg",
       "bio": {
-        "fa": "سید مهدی سجادی، دانشجوی کارشناسی مهندسی برق در دانشگاه صنعتی اصفهان (IUT) و بنیان‌گذار استودیو وکتورلاین، مهندسی چندرشته‌ای در تلاقی طراحی سخت‌افزار و سیستم‌های نهفته، توسعه سریع وب و نرم‌افزار با کمک هوش مصنوعی، و تولید محتوای بصری است. این ترکیب تخصصی به او اجازه می‌دهد پروژه‌ها را هم از دید مهندس مدار و کد و هم از نگاه طراح محصول و روایتگر برند هدایت کند.",
-        "en": "Seyyed Mahdi Sajjadi is an Electrical Engineering undergraduate at Isfahan University of Technology (IUT) and the Founder of VectorLine Studio. Operating at the intersection of hardware & embedded systems, rapid AI-assisted web/software engineering, and visual media production, he turns complex technical concepts into cohesive, shipped products."
+        "fa": "سید مهدی سجادی، دانشجوی کارشناسی مهندسی برق در دانشگاه صنعتی اصفهان (IUT) و عضو اصلی استودیو وکتورلاین، در تلاقی طراحی سخت‌افزار و سیستم‌های نهفته (PCB/STM32/FPGA)، توسعه سریع وب و نرم‌افزار با کمک هوش مصنوعی، و تولید محتوای بصری فعالیت می‌کند.",
+        "en": "Seyyed Mahdi Sajjadi is an Electrical Engineering undergraduate at Isfahan University of Technology (IUT) and a core member of VectorLine Studio, operating at the intersection of hardware & embedded systems (PCB/STM32/FPGA), AI-assisted web/software engineering, and visual media production."
       },
       "t_shaped_card": {
         "badge": {
@@ -2067,22 +2071,22 @@
       "facts": [
         {
           "label": {
-            "fa": "دانشگاه",
-            "en": "University"
+            "fa": "حوزه تخصصی",
+            "en": "Core Domain"
           },
           "value": {
-            "fa": "صنعتی اصفهان (IUT)",
-            "en": "IUT (Isfahan)"
+            "fa": "برق، سخت‌افزار، وب و AI",
+            "en": "EE, Hardware, Web & AI"
           }
         },
         {
           "label": {
-            "fa": "سمت",
-            "en": "Role"
+            "fa": "پایگاه علمی",
+            "en": "Academic Base"
           },
           "value": {
-            "fa": "بنیان‌گذار وکتورلاین",
-            "en": "Founder, VectorLine"
+            "fa": "صنعتی اصفهان (IUT)",
+            "en": "IUT (Isfahan)"
           }
         },
         {
@@ -2093,16 +2097,6 @@
           "value": {
             "fa": "حضوری و ریموت",
             "en": "On-site & Remote"
-          }
-        },
-        {
-          "label": {
-            "fa": "زبان‌ها",
-            "en": "Languages"
-          },
-          "value": {
-            "fa": "فارسی و انگلیسی",
-            "en": "Persian & English"
           }
         }
       ],
@@ -2445,91 +2439,101 @@
       "sort_order": 1
     },
     {
-      "slug": "ali-rezaei",
+      "slug": "toghyani",
       "user_id": null,
-      "email": "member-sample@vectorline-studio.ir",
+      "email": "toghyani@vectorline-studio.ir",
       "role_type": "member",
-      "is_public": false,
-      "show_on_studio_team": false,
+      "is_public": true,
+      "show_on_studio_team": true,
       "name": {
-        "fa": "علی رضایی (پروفایل نمونه)",
-        "en": "Ali Rezaei (Sample Member)"
+        "fa": "محمد جواد طغیانی",
+        "en": "Mohammad Javad Toghyani"
       },
       "monogram": {
-        "fa": "ع.ر",
-        "en": "AR"
+        "fa": "م.ج.ط",
+        "en": "MJT"
       },
       "headline": {
-        "fa": "متخصص نمونه — قابل ویرایش و فعال‌سازی در پنل مدیریت",
-        "en": "Sample Team Specialist — Editable & Publishable in Control Room"
+        "fa": "عضو اصلی استودیو وکتورلاین | مهندسی، طراحی و اجرای پروژه (قابل ویرایش در پنل)",
+        "en": "VectorLine Studio Core Member | Engineering, Design & Execution (Editable)"
       },
       "studio_role": {
-        "fa": "تدوینگر و طراح موشن‌گرافیک (تیم رسانه)",
-        "en": "Video Editor & Motion Designer (Media Team)"
+        "fa": "عضو اصلی استودیو وکتورلاین — حوزه تخصصی قابل ویرایش",
+        "en": "Core Member — Editable Specialization"
       },
       "university_badge": {
-        "fa": "مهندسی / هنر دیجیتال (نمونه)",
-        "en": "Digital Media / Engineering (Sample)"
+        "fa": "تخصص / دانشگاه (قابل ویرایش در اتاق کنترل)",
+        "en": "University / Affiliation (Editable in Control Room)"
       },
       "availability": {
-        "fa": "عضو تیم اجرایی استودیو وکتورلاین",
-        "en": "VectorLine Studio Execution Team"
+        "fa": "آماده همکاری در پروژه‌های تیمی و تخصصی",
+        "en": "Available for Team & Specialized Projects"
       },
       "location": {
-        "fa": "اصفهان، ایران (ریموت و حضوری)",
-        "en": "Isfahan, Iran (Remote & On-site)"
+        "fa": "اصفهان، ایران (همکاری حضوری و ریموت)",
+        "en": "Isfahan, Iran (On-site & Remote)"
       },
       "location_short": {
-        "fa": "اصفهان، ایران",
-        "en": "Isfahan, Iran"
+        "fa": "اصفهان، ایران • حضوری و ریموت",
+        "en": "Isfahan, Iran • On-site & Remote"
       },
-      "avatar_url": "assets/img/members/ali-rezaei/avatar.jpg",
-      "fallback_avatar": "assets/img/placeholders/avatar.svg",
+      "avatar_url": "assets/img/members/toghyani/avatar.jpg",
+      "fallback_avatar": "assets/img/placeholders/avatar-toghyani.svg",
       "hero_visual": "",
       "fallback_hero_visual": "assets/img/placeholders/hero-visual.svg",
       "bio": {
-        "fa": "این یک پروفایل نمونه برای نمایش قابلیت چندعضوی استودیو وکتورلاین است. با فعال کردن گزینه «نمایش عمومی»، این عضو در بخش تیم استودیو و نوار جابه‌جایی رزومه‌ها نمایش داده می‌شود.",
-        "en": "This is a sample team member profile demonstrating VectorLine Studio’s multi-member resume system. Enable Public Visibility in the Control Room to list this profile publicly."
+        "fa": "محمد جواد طغیانی عضو اصلی استودیو وکتورلاین است. این بخش شامل معرفی حرفه‌ای، سوابق تحصیلی و شغلی، گواهی‌نامه‌ها و مهارت‌های تخصصی ایشان است که مستقیماً از طریق اتاق کنترل (vl-control-room.html) یا فایل site-data.json قابل تکمیل و شخصی‌سازی است.",
+        "en": "Mohammad Javad Toghyani is a core member of VectorLine Studio. This executive profile—covering bio, career & academic timeline, certifications, and skills matrix—is ready for instant customization from the Control Room or site-data.json."
       },
       "t_shaped_card": null,
       "facts": [
         {
           "label": {
-            "fa": "تیم",
-            "en": "Team"
+            "fa": "حوزه تخصصی",
+            "en": "Core Domain"
           },
           "value": {
-            "fa": "وب و رسانه (A)",
-            "en": "Web & Media (A)"
+            "fa": "قابل تکمیل در پنل",
+            "en": "Editable in CMS"
           }
         },
         {
           "label": {
-            "fa": "وضعیت",
-            "en": "Status"
+            "fa": "پایگاه علمی/حرفه‌ای",
+            "en": "Base / Affiliation"
           },
           "value": {
-            "fa": "پیش‌نویس نمونه",
-            "en": "Sample Draft"
+            "fa": "استودیو وکتورلاین",
+            "en": "VectorLine Studio"
+          }
+        },
+        {
+          "label": {
+            "fa": "شیوه همکاری",
+            "en": "Collaboration"
+          },
+          "value": {
+            "fa": "حضوری و ریموت",
+            "en": "On-site & Remote"
           }
         }
       ],
       "contact": {
-        "email": "member-sample@vectorline-studio.ir",
+        "email": "toghyani@vectorline-studio.ir",
         "phoneDisplay": "",
         "whatsappNumber": "",
         "baleUsername": "",
         "telegramUsername": "",
         "github": "",
         "linkedin": "",
-        "website": "https://vectorline-studio.github.io/resume.html?member=ali-rezaei",
+        "website": "https://vectorline-studio.github.io/resume.html?member=toghyani",
         "driveShowcase": ""
       },
       "timeline": [
         {
           "type": "work",
           "typeLabel": {
-            "fa": "سابقه شغلی",
+            "fa": "سابقه همکاری",
             "en": "Experience"
           },
           "date": {
@@ -2537,8 +2541,8 @@
             "en": "2025 – Present"
           },
           "title": {
-            "fa": "عضو تیم تولید محتوا و رسانه",
-            "en": "Media Production Team Member"
+            "fa": "عضو اصلی و مجری پروژه",
+            "en": "Core Member & Project Specialist"
           },
           "org": {
             "fa": "استودیو وکتورلاین (VectorLine Studio)",
@@ -2546,41 +2550,114 @@
           },
           "bullets": {
             "fa": [
-              "تدوین ویدئوهای تبلیغاتی و ریلزهای برند",
-              "طراحی موشن‌گرافیک و اصلاح رنگ"
+              "همکاری در طراحی، برنامه‌ریزی و اجرای پروژه‌های بین‌رشته‌ای استودیو وکتورلاین.",
+              "قابل ویرایش برای درج جزئیات دقیق نقش، دستاوردها و پروژه‌ها در اتاق کنترل."
             ],
             "en": [
-              "Commercial video editing & brand reels",
-              "Motion graphics & color grading"
+              "Collaborating across multidisciplinary design, engineering, and delivery at VectorLine Studio.",
+              "Editable placeholder ready for specific role milestones and achievements."
+            ]
+          }
+        },
+        {
+          "type": "edu",
+          "typeLabel": {
+            "fa": "تحصیلات",
+            "en": "Education"
+          },
+          "date": {
+            "fa": "بازه تحصیلی",
+            "en": "Academic Period"
+          },
+          "title": {
+            "fa": "رشته و مقطع تحصیلی (قابل ویرایش)",
+            "en": "Degree & Major (Editable)"
+          },
+          "org": {
+            "fa": "نام دانشگاه / مرکز آموزشی",
+            "en": "University / Institution Name"
+          },
+          "bullets": {
+            "fa": [
+              "درج گرایش، پروژه‌های دانشگاهی یا افتخارات علمی."
+            ],
+            "en": [
+              "Add focus areas, capstone projects, or academic honors."
             ]
           }
         }
       ],
-      "certifications": [],
+      "certifications": [
+        {
+          "id": "toghyani-cert-1",
+          "code": "CERT • EDITABLE",
+          "image": "assets/img/members/toghyani/cert-1.jpg",
+          "fallbackImage": "assets/img/placeholders/cert-qprep20.svg",
+          "title": {
+            "fa": "عنوان گواهی‌نامه یا دستاورد (قابل ویرایش)",
+            "en": "Certification or Achievement Title (Editable)"
+          },
+          "issuer": {
+            "fa": "مؤسسه صادرکننده و توضیح کوتاه دوره",
+            "en": "Issuing organization and brief course description"
+          }
+        }
+      ],
       "skills": [
         {
-          "id": "media",
-          "icon": "film",
+          "id": "core",
+          "icon": "layers",
           "tone": "violet",
           "title": {
-            "fa": "تولید محتوا و گرافیک",
-            "en": "Media & Graphics"
+            "fa": "مهارت‌های تخصصی اصلی",
+            "en": "Core Technical Skills"
           },
           "subtitle": {
-            "fa": "ابزارهای تخصصی",
-            "en": "Core Tooling"
+            "fa": "قابل ویرایش در اتاق کنترل",
+            "en": "Editable in Control Room"
           },
           "items": [
             {
-              "name": "Adobe Premiere Pro",
+              "name": "System Execution",
               "level": "advanced"
             },
             {
-              "name": "After Effects",
+              "name": "Team Collaboration",
+              "level": "advanced"
+            },
+            {
+              "name": "Documentation",
               "level": "intermediate"
             },
             {
-              "name": "Photoshop",
+              "name": "Add Skill Here",
+              "level": "familiar"
+            }
+          ]
+        },
+        {
+          "id": "tools",
+          "icon": "code",
+          "tone": "cyan",
+          "title": {
+            "fa": "ابزارها و نرم‌افزارها",
+            "en": "Tools & Software"
+          },
+          "subtitle": {
+            "fa": "محیط‌های کاری و ابزارهای پروژه",
+            "en": "Project workflows & tooling"
+          },
+          "items": [
+            {
+              "name": "Git & GitHub",
+              "level": "intermediate"
+            },
+            {
+              "name": "Project Scoping",
+              "level": "advanced"
+            },
+            {
+              "name": "MS Office",
               "level": "advanced"
             }
           ]
@@ -2588,6 +2665,234 @@
       ],
       "personal_projects": [],
       "sort_order": 2
+    },
+    {
+      "slug": "ramezani",
+      "user_id": null,
+      "email": "ramezani@vectorline-studio.ir",
+      "role_type": "member",
+      "is_public": true,
+      "show_on_studio_team": true,
+      "name": {
+        "fa": "مهدی رمضانی",
+        "en": "Mahdi Ramezani"
+      },
+      "monogram": {
+        "fa": "م.ر",
+        "en": "MR"
+      },
+      "headline": {
+        "fa": "عضو اصلی استودیو وکتورلاین | مهندسی، تولید و اجرای پروژه (قابل ویرایش در پنل)",
+        "en": "VectorLine Studio Core Member | Engineering, Production & Execution (Editable)"
+      },
+      "studio_role": {
+        "fa": "عضو اصلی استودیو وکتورلاین — حوزه تخصصی قابل ویرایش",
+        "en": "Core Member — Editable Specialization"
+      },
+      "university_badge": {
+        "fa": "تخصص / دانشگاه (قابل ویرایش در اتاق کنترل)",
+        "en": "University / Affiliation (Editable in Control Room)"
+      },
+      "availability": {
+        "fa": "آماده همکاری در پروژه‌های تیمی و تخصصی",
+        "en": "Available for Team & Specialized Projects"
+      },
+      "location": {
+        "fa": "اصفهان، ایران (همکاری حضوری و ریموت)",
+        "en": "Isfahan, Iran (On-site & Remote)"
+      },
+      "location_short": {
+        "fa": "اصفهان، ایران • حضوری و ریموت",
+        "en": "Isfahan, Iran • On-site & Remote"
+      },
+      "avatar_url": "assets/img/members/ramezani/avatar.jpg",
+      "fallback_avatar": "assets/img/placeholders/avatar-ramezani.svg",
+      "hero_visual": "",
+      "fallback_hero_visual": "assets/img/placeholders/hero-visual.svg",
+      "bio": {
+        "fa": "مهدی رمضانی عضو اصلی استودیو وکتورلاین است. این رزومه حرفه‌ای — شامل خلاصه اجرایی، سوابق کاری و تحصیلی، گواهی‌نامه‌ها و مهارت‌ها — آماده تکمیل و به‌روزرسانی مستقیم از طریق اتاق کنترل (vl-control-room.html) است.",
+        "en": "Mahdi Ramezani is a core member of VectorLine Studio. This executive resume—covering summary, experience & education timeline, certifications, and skills matrix—is ready for instant updates via the Control Room or site-data.json."
+      },
+      "t_shaped_card": null,
+      "facts": [
+        {
+          "label": {
+            "fa": "حوزه تخصصی",
+            "en": "Core Domain"
+          },
+          "value": {
+            "fa": "قابل تکمیل در پنل",
+            "en": "Editable in CMS"
+          }
+        },
+        {
+          "label": {
+            "fa": "پایگاه علمی/حرفه‌ای",
+            "en": "Base / Affiliation"
+          },
+          "value": {
+            "fa": "استودیو وکتورلاین",
+            "en": "VectorLine Studio"
+          }
+        },
+        {
+          "label": {
+            "fa": "شیوه همکاری",
+            "en": "Collaboration"
+          },
+          "value": {
+            "fa": "حضوری و ریموت",
+            "en": "On-site & Remote"
+          }
+        }
+      ],
+      "contact": {
+        "email": "ramezani@vectorline-studio.ir",
+        "phoneDisplay": "",
+        "whatsappNumber": "",
+        "baleUsername": "",
+        "telegramUsername": "",
+        "github": "",
+        "linkedin": "",
+        "website": "https://vectorline-studio.github.io/resume.html?member=ramezani",
+        "driveShowcase": ""
+      },
+      "timeline": [
+        {
+          "type": "work",
+          "typeLabel": {
+            "fa": "سابقه همکاری",
+            "en": "Experience"
+          },
+          "date": {
+            "fa": "۱۴۰۴ تاکنون",
+            "en": "2025 – Present"
+          },
+          "title": {
+            "fa": "عضو اصلی و مجری پروژه",
+            "en": "Core Member & Project Specialist"
+          },
+          "org": {
+            "fa": "استودیو وکتورلاین (VectorLine Studio)",
+            "en": "VectorLine Studio"
+          },
+          "bullets": {
+            "fa": [
+              "مشارکت مستقیم در پیاده‌سازی، کنترل کیفیت و تحویل پروژه‌های استودیو وکتورلاین.",
+              "قابل ویرایش برای افزودن جزئیات دقیق تخصص و سوابق اجرایی."
+            ],
+            "en": [
+              "Directly contributing to implementation, QA, and delivery across VectorLine Studio engagements.",
+              "Editable placeholder ready for specific domain responsibilities and outcomes."
+            ]
+          }
+        },
+        {
+          "type": "edu",
+          "typeLabel": {
+            "fa": "تحصیلات",
+            "en": "Education"
+          },
+          "date": {
+            "fa": "بازه تحصیلی",
+            "en": "Academic Period"
+          },
+          "title": {
+            "fa": "رشته و مقطع تحصیلی (قابل ویرایش)",
+            "en": "Degree & Major (Editable)"
+          },
+          "org": {
+            "fa": "نام دانشگاه / مرکز آموزشی",
+            "en": "University / Institution Name"
+          },
+          "bullets": {
+            "fa": [
+              "درج گرایش، پروژه‌های دانشگاهی یا دستاوردهای علمی."
+            ],
+            "en": [
+              "Add focus areas, capstone projects, or academic honors."
+            ]
+          }
+        }
+      ],
+      "certifications": [
+        {
+          "id": "ramezani-cert-1",
+          "code": "CERT • EDITABLE",
+          "image": "assets/img/members/ramezani/cert-1.jpg",
+          "fallbackImage": "assets/img/placeholders/cert-quera.svg",
+          "title": {
+            "fa": "عنوان گواهی‌نامه یا دستاورد (قابل ویرایش)",
+            "en": "Certification or Achievement Title (Editable)"
+          },
+          "issuer": {
+            "fa": "مؤسسه صادرکننده و توضیح کوتاه دوره",
+            "en": "Issuing organization and brief course description"
+          }
+        }
+      ],
+      "skills": [
+        {
+          "id": "core",
+          "icon": "cpu",
+          "tone": "cyan",
+          "title": {
+            "fa": "مهارت‌های تخصصی اصلی",
+            "en": "Core Technical Skills"
+          },
+          "subtitle": {
+            "fa": "قابل ویرایش در اتاق کنترل",
+            "en": "Editable in Control Room"
+          },
+          "items": [
+            {
+              "name": "Problem Solving",
+              "level": "advanced"
+            },
+            {
+              "name": "Project Delivery",
+              "level": "advanced"
+            },
+            {
+              "name": "Quality Assurance",
+              "level": "intermediate"
+            },
+            {
+              "name": "Add Skill Here",
+              "level": "familiar"
+            }
+          ]
+        },
+        {
+          "id": "tools",
+          "icon": "film",
+          "tone": "violet",
+          "title": {
+            "fa": "ابزارها و فناوری‌ها",
+            "en": "Tools & Technologies"
+          },
+          "subtitle": {
+            "fa": "محیط‌های کاری و ابزارهای پروژه",
+            "en": "Project workflows & tooling"
+          },
+          "items": [
+            {
+              "name": "Git & GitHub",
+              "level": "intermediate"
+            },
+            {
+              "name": "Technical Docs",
+              "level": "advanced"
+            },
+            {
+              "name": "MS Office",
+              "level": "advanced"
+            }
+          ]
+        }
+      ],
+      "personal_projects": [],
+      "sort_order": 3
     }
   ]
 }

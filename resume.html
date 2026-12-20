@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-  <!-- Primary Dynamic SEO Meta Tags (updated by resume-app.js per member) -->
-  <title>رزومه سید مهدی سجادی | Seyyed Mahdi Sajjadi — VectorLine Studio</title>
-  <meta id="meta-description" name="description" content="رزومه رسمی و تعاملی سید مهدی سجادی (دانشجوی مهندسی برق دانشگاه صنعتی اصفهان و بنیان‌گذار استودیو وکتورلاین) — سخت‌افزار و PCB، وب و هوش مصنوعی، رسانه و گرافیک." />
+  <!-- Primary Dynamic SEO Meta Tags (updated dynamically by resume-app.js per member) -->
+  <title>رزومه اعضای تیم | VectorLine Studio</title>
+  <meta id="meta-description" name="description" content="رزومه رسمی و تعاملی اعضای استودیو وکتورلاین (سید مهدی سجادی، محمد جواد طغیانی، مهدی رمضانی) — سوابق، مهارت‌ها، گواهی‌نامه‌ها و نمونه کارهای مرتبط." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#090D16" id="meta-theme-color" />
   <link id="canonical-link" rel="canonical" href="https://vectorline-studio.github.io/resume.html?member=sajjadi" />
@@ -17,13 +17,13 @@
   <meta id="og-url" property="og:url" content="https://vectorline-studio.github.io/resume.html?member=sajjadi" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta id="og-title" property="og:title" content="رزومه سید مهدی سجادی | VectorLine Studio" />
-  <meta id="og-description" property="og:description" content="رزومه رسمی و تعاملی عضو تیم استودیو وکتورلاین — سوابق شغلی، تحصیلات، مهارت‌ها، گواهی‌نامه‌ها و پروژه‌های منتخب." />
+  <meta id="og-title" property="og:title" content="رزومه اعضای تیم | VectorLine Studio" />
+  <meta id="og-description" property="og:description" content="رزومه رسمی و تعاملی اعضای استودیو وکتورلاین — سوابق شغلی، تحصیلات، مهارت‌ها، گواهی‌نامه‌ها و پروژه‌های منتخب." />
   <meta id="og-site-name" property="og:site_name" content="VectorLine Studio" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="twitter-title" name="twitter:title" content="رزومه سید مهدی سجادی | VectorLine Studio" />
+  <meta id="twitter-title" name="twitter:title" content="رزومه اعضای تیم | VectorLine Studio" />
   <meta id="twitter-description" name="twitter:description" content="مهندسی برق، توسعه وب و هوش مصنوعی، رسانه و گرافیک." />
 
   <!-- Favicon -->
@@ -46,7 +46,7 @@
     "name": "Seyyed Mahdi Sajjadi",
     "alternateName": "سید مهدی سجادی",
     "url": "https://vectorline-studio.github.io/resume.html?member=sajjadi",
-    "worksFor": {
+    "memberOf": {
       "@type": "Organization",
       "name": "VectorLine Studio",
       "url": "https://vectorline-studio.github.io/"
@@ -56,6 +56,12 @@
 </head>
 
 <body>
+  <!-- Live Draft Preview Banner (shown only when vl_studio_draft_data preview mode is active) -->
+  <div class="draft-preview-banner" id="draft-preview-banner" hidden role="status">
+    <span id="draft-preview-label">حالت پیش‌نمایش زنده فعال است؛ این تغییرات هنوز منتشر نشده‌اند.</span>
+    <button type="button" id="exit-draft-preview">خروج از حالت پیش‌نمایش</button>
+  </div>
+
   <!-- Top Scroll Progress Indicator -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
@@ -76,21 +82,23 @@
               <img src="./assets/img/placeholders/logo.svg" alt="VectorLine Studio" width="28" height="28" />
             </span>
             <span class="brand-text">
-              <span class="brand-title" id="resume-header-name">سید مهدی سجادی</span>
-              <span class="brand-sub" id="resume-header-sub">VectorLine Studio</span>
+              <span class="brand-title" id="resume-header-name">VectorLine Studio</span>
+              <span class="brand-sub" id="resume-header-sub">استودیو وکتورلاین</span>
             </span>
           </a>
 
-          <nav class="desktop-nav" id="desktop-nav" aria-label="Resume Navigation"></nav>
-
           <div class="header-actions">
+            <a href="./index.html" class="resume-topbar-back" id="header-studio-back">
+              <svg class="rtl-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <span id="header-studio-back-label">استودیو وکتورلاین</span>
+            </a>
             <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch Language">
               <span id="lang-toggle-label">EN</span>
             </button>
             <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Theme"></button>
             <button type="button" class="btn btn-primary btn-sm" id="header-a4-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span class="btn-label" id="header-a4-label">رزومه A4 (PDF)</span>
+              <span class="btn-label" id="header-a4-label">رزومه A4</span>
             </button>
           </div>
         </div>
@@ -99,9 +107,14 @@
 
     <!-- Main Dynamic Resume Content -->
     <main id="resume-main">
-      <section class="hero-section">
+      <section class="hero-section" id="overview-section" style="padding-block-end:1.5rem">
         <div class="container" id="resume-hero-container"></div>
       </section>
+
+      <!-- Sticky Section Sub-Navigation Jump Bar -->
+      <div class="resume-jump-wrap" id="resume-jump-wrap" hidden>
+        <nav class="resume-jump-bar" id="resume-jump-bar" aria-label="Resume Sections"></nav>
+      </div>
 
       <section class="section" id="tshaped-section" hidden>
         <div class="container" id="tshaped-container"></div>
@@ -115,6 +128,10 @@
         <div class="container" id="skills-container"></div>
       </section>
 
+      <section class="section" id="certifications-section" hidden>
+        <div class="container" id="certifications-container"></div>
+      </section>
+
       <section class="section" id="projects-section">
         <div class="container" id="projects-container"></div>
       </section>
@@ -124,7 +141,7 @@
     <footer class="site-footer" id="site-footer"></footer>
   </div>
 
-  <!-- Rich Case-Study Modal (Shared for Member's Selected Projects) -->
+  <!-- Rich Case-Study Modal (Shared for Member's Projects) -->
   <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
     <div class="modal-dialog" id="project-modal-dialog"></div>
   </div>

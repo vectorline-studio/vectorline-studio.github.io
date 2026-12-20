@@ -84,7 +84,7 @@
           <button type="button" class="admin-nav-item" data-tab="projects" data-role="super_admin"><span>02</span><b>نمونه‌کارهای استودیو</b></button>
           <button type="button" class="admin-nav-item" data-tab="my-resume"><span>03</span><b>رزومه شخصی من</b></button>
           <button type="button" class="admin-nav-item" data-tab="team" data-role="super_admin"><span>04</span><b>اعضای تیم و دسترسی‌ها</b></button>
-          <button type="button" class="admin-nav-item" data-tab="backup" data-role="super_admin"><span>05</span><b>پشتیبان‌گیری و Supabase</b></button>
+          <button type="button" class="admin-nav-item" data-tab="backup" data-role="super_admin"><span>05</span><b>انتشار (GitHub / Supabase)</b></button>
         </nav>
 
         <div class="admin-sidebar-foot">
@@ -102,7 +102,8 @@
           </div>
           <div class="admin-head-actions" id="admin-head-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="copy-my-resume-btn">کپی لینک رزومه من</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="save-draft-btn" data-role="super_admin">ذخیره پیش‌نویس</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="open-live-preview-btn">پیش‌نمایش زنده</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="save-draft-btn">ذخیره پیش‌نمایش</button>
             <button type="button" class="btn btn-primary btn-sm" id="primary-save-btn">ذخیره تغییرات</button>
           </div>
         </div>
@@ -117,6 +118,27 @@
       </main>
     </div>
   </div>
+
+  <!-- Built-In Live Split-View Preview Drawer -->
+  <div class="live-preview-backdrop" id="live-preview-backdrop"></div>
+  <aside class="live-preview-drawer" id="live-preview-drawer" aria-label="Live Preview Drawer" aria-hidden="true">
+    <div class="live-preview-head">
+      <div class="live-preview-tabs" id="live-preview-tabs">
+        <button type="button" class="btn btn-primary btn-sm" data-preview-url="./index.html?preview=1">استودیو (index)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preview-url="./resume.html?member=sajjadi&preview=1">سجادی</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preview-url="./resume.html?member=toghyani&preview=1">طغیانی</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-preview-url="./resume.html?member=ramezani&preview=1">رمضانی</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="btn btn-secondary btn-sm" id="refresh-preview-iframe">↻</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="open-preview-newtab">↗</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-live-preview">✕</button>
+      </div>
+    </div>
+    <div class="live-preview-frame-wrap">
+      <iframe id="live-preview-iframe" title="Live Site Preview" src="about:blank"></iframe>
+    </div>
+  </aside>
 
   <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
   <input type="file" id="restore-json-input" accept=".json,application/json" hidden />

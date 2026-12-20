@@ -312,28 +312,60 @@ create policy "studio_media_auth_delete" on storage.objects
   );
 
 -- -------------------------------------------------------------------------
--- 7. POST-SETUP: Promote your Founder Account to super_admin
+-- 7. SEED ALL 3 CO-EQUAL VECTORLINE STUDIO CORE MEMBERS
 -- -------------------------------------------------------------------------
--- After creating your Auth user in Supabase → Authentication → Users,
--- run the following (replace EMAIL and UUID with your actual account values):
+insert into public.members (slug, role_type, is_public, show_on_studio_team, name, monogram, studio_role, headline, avatar_url, fallback_avatar, sort_order)
+values
+  (
+    'sajjadi',
+    'super_admin',
+    true,
+    true,
+    '{"fa":"سید مهدی سجادی","en":"Seyyed Mahdi Sajjadi"}'::jsonb,
+    '{"fa":"س.م.س","en":"SMS"}'::jsonb,
+    '{"fa":"مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی","en":"Electrical Engineering, Web & AI Development"}'::jsonb,
+    '{"fa":"مهندسی برق و سخت‌افزار، توسعه وب و هوش مصنوعی | عضو اصلی استودیو وکتورلاین","en":"Electrical Engineering, Hardware, Web & AI Development | VectorLine Studio Core Member"}'::jsonb,
+    'assets/img/members/sajjadi/avatar.jpg',
+    'assets/img/placeholders/avatar-sajjadi.svg',
+    1
+  ),
+  (
+    'toghyani',
+    'member',
+    true,
+    true,
+    '{"fa":"محمد جواد طغیانی","en":"Mohammad Javad Toghyani"}'::jsonb,
+    '{"fa":"م.ج.ط","en":"MJT"}'::jsonb,
+    '{"fa":"عضو اصلی استودیو وکتورلاین — حوزه تخصصی قابل ویرایش","en":"Core Member — Editable Specialization"}'::jsonb,
+    '{"fa":"عضو اصلی استودیو وکتورلاین | مهندسی، طراحی و اجرای پروژه","en":"VectorLine Studio Core Member | Engineering, Design & Execution"}'::jsonb,
+    'assets/img/members/toghyani/avatar.jpg',
+    'assets/img/placeholders/avatar-toghyani.svg',
+    2
+  ),
+  (
+    'ramezani',
+    'member',
+    true,
+    true,
+    '{"fa":"مهدی رمضانی","en":"Mahdi Ramezani"}'::jsonb,
+    '{"fa":"م.ر","en":"MR"}'::jsonb,
+    '{"fa":"عضو اصلی استودیو وکتورلاین — حوزه تخصصی قابل ویرایش","en":"Core Member — Editable Specialization"}'::jsonb,
+    '{"fa":"عضو اصلی استودیو وکتورلاین | مهندسی، تولید و اجرای پروژه","en":"VectorLine Studio Core Member | Engineering, Production & Execution"}'::jsonb,
+    'assets/img/members/ramezani/avatar.jpg',
+    'assets/img/placeholders/avatar-ramezani.svg',
+    3
+  )
+on conflict (slug) do nothing;
+
+-- -------------------------------------------------------------------------
+-- 8. POST-SETUP: Bind Auth Users to Each Member Profile
+-- -------------------------------------------------------------------------
+-- After creating Auth users in Supabase → Authentication → Users,
+-- link each user's UUID to their row in public.members:
 --
--- insert into public.members (slug, user_id, email, role_type, is_public, show_on_studio_team, name, sort_order)
--- values (
---   'sajjadi',
---   'YOUR-AUTH-USER-UUID-HERE',
---   'your-email@example.com',
---   'super_admin',
---   true,
---   true,
---   '{"fa":"سید مهدی سجادی","en":"Seyyed Mahdi Sajjadi"}'::jsonb,
---   1
--- )
--- on conflict (slug) do update
---   set user_id = excluded.user_id,
---       email = excluded.email,
---       role_type = 'super_admin',
---       is_public = true,
---       show_on_studio_team = true;
+-- update public.members set user_id = 'SAJJADI-AUTH-UUID', email = 'sajjadi@example.com', role_type = 'super_admin' where slug = 'sajjadi';
+-- update public.members set user_id = 'TOGHYANI-AUTH-UUID', email = 'toghyani@example.com', role_type = 'member' where slug = 'toghyani';
+-- update public.members set user_id = 'RAMEZANI-AUTH-UUID', email = 'ramezani@example.com', role_type = 'member' where slug = 'ramezani';
 --
--- Then open vl-control-room.html, sign in, and click "Seed / Push JSON to Supabase"
--- inside the Backup & Sync tab to populate studio_settings, studio_projects, and members!
+-- Then open vl-control-room.html, sign in as super_admin, and click
+-- "ارسال کل داده‌ها به Supabase" inside Tab 05 to sync full JSON data!

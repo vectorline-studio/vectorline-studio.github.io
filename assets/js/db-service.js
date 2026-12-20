@@ -13,7 +13,9 @@
   const CFG = window.VECTORLINE_CONFIG || {};
   const KEYS = {
     session: "vl_supabase_session",
-    draft: "vl_site_data_draft",
+    draft: "vl_studio_draft_data",
+    draftActive: "vl_studio_draft_active",
+    githubCfg: "vl_github_sync_config",
     lang: "vl_lang",
     theme: "vl_theme"
   };
@@ -226,23 +228,142 @@
     });
   }
 
-  async function loadPlatformData(options = {}) {
+  function isLiveDraftEnabled() {
     const params = new URLSearchParams(window.location.search);
-    const previewDraft = options.previewDraft ?? (params.get("preview") === "1");
+    return params.get("preview") === "1" || safeGet(KEYS.draftActive) === "1";
+  }
+
+  function saveLiveDraft(dataObj, activate = true) {
+    safeSet(KEYS.draft, JSON.stringify(normalizeData(dataObj)));
+    if (activate) safeSet(KEYS.draftActive, "1");
+  }
+
+  function disableLiveDraftPreview() {
+    safeRemove(KEYS.draftActive);
+  }
+
+  function clearLiveDraft() {
+    safeRemove(KEYS.draft);
+    safeRemove(KEYS.draftActive);
+  }
+
+  /* ---------------- Direct GitHub Repository Sync (Contents API) ---------------- */
+  function getGithubConfig() {
+    const saved = loadJson(KEYS.githubCfg, null) || {};
+    return {
+      owner: String(saved.owner || "vectorline-studio").trim(),
+      repo: String(saved.repo || "vectorline-studio.github.io").trim(),
+      branch: String(saved.branch || "main").trim(),
+      dataPath: String(saved.dataPath || "assets/data/site-data.json").trim().replace(/^\/+/, ""),
+      token: String(saved.token || "").trim()
+    };
+  }
+
+  function saveGithubConfig(cfg) {
+    safeSet(KEYS.githubCfg, JSON.stringify({
+      owner: String(cfg.owner || "vectorline-studio").trim(),
+      repo: String(cfg.repo || "vectorline-studio.github.io").trim(),
+      branch: String(cfg.branch || "main").trim(),
+      dataPath: String(cfg.dataPath || "assets/data/site-data.json").trim().replace(/^\/+/, ""),
+      token: String(cfg.token || "").trim()
+    }));
+  }
+
+  function githubHeaders(token) {
+    return {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json"
+    };
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        resolve(res.includes(",") ? res.split(",")[1] : res);
+      };
+      reader.onerror = () => reject(new Error("Could not read file."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function githubPutBase64(cfg, filePath, contentBase64, commitMessage) {
+    if (!cfg || !cfg.token) throw new Error("GitHub Personal Access Token (PAT) is required.");
+    const cleanPath = String(filePath || "").trim().replace(/^\/+/, "");
+    const encodedPath = cleanPath.split("/").map(encodeURIComponent).join("/");
+    const getUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
+    let sha = null;
+    const checkRes = await fetch(getUrl, { headers: githubHeaders(cfg.token) });
+    if (checkRes.ok) {
+      const existing = await checkRes.json().catch(() => ({}));
+      sha = existing.sha || null;
+    } else if (checkRes.status !== 404) {
+      const err = await checkRes.json().catch(() => ({}));
+      throw new Error(err.message || `GitHub GET HTTP ${checkRes.status}`);
+    }
+    const putUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}`;
+    const body = { message: commitMessage, content: contentBase64, branch: cfg.branch };
+    if (sha) body.sha = sha;
+    const putRes = await fetch(putUrl, {
+      method: "PUT",
+      headers: githubHeaders(cfg.token),
+      body: JSON.stringify(body)
+    });
+    const out = await putRes.json().catch(() => ({}));
+    if (!putRes.ok) throw new Error(out.message || `GitHub PUT HTTP ${putRes.status}`);
+    return out;
+  }
+
+  async function publishDataToGithub(fullData, commitMessage = "Update site-data.json via VectorLine Control Room") {
+    const cfg = getGithubConfig();
+    const jsonStr = JSON.stringify(normalizeData(fullData), null, 2) + "\n";
+    return githubPutBase64(cfg, cfg.dataPath, utf8ToBase64(jsonStr), commitMessage);
+  }
+
+  async function uploadMediaToGithub(file, repoPath, commitMessage) {
+    const cfg = getGithubConfig();
+    const b64 = await fileToBase64(file);
+    await githubPutBase64(cfg, repoPath, b64, commitMessage || `Upload ${repoPath} via VectorLine Control Room`);
+    return repoPath;
+  }
+
+  async function loadPlatformData(options = {}) {
+    const wantDraft = options.previewDraft ?? isLiveDraftEnabled();
     let data = null;
     let source = "local_json";
     let errorMessage = "";
 
-    if (isSupabaseConfigured() && !previewDraft) {
+    // Priority Tier 1: Active Local Draft (vl_studio_draft_data) when Live Draft Mode is enabled
+    if (wantDraft) {
+      const draft = loadJson(KEYS.draft, null);
+      if (draft && draft.studio_settings) {
+        data = normalizeData(draft);
+        source = "local_draft";
+      }
+    }
+
+    // Priority Tier 2: Supabase Cloud Database (when configured)
+    if (!data && isSupabaseConfigured()) {
       try {
         data = await loadFromSupabase({ includePrivateMembers: Boolean(options.includePrivateMembers) });
         source = "supabase";
       } catch (err) {
         errorMessage = err?.message || "Supabase unreachable";
-        console.warn("[VectorLine DB] Falling back to local site-data.json:", errorMessage);
+        console.warn("[VectorLine DB] Falling back to static site-data.json:", errorMessage);
       }
     }
 
+    // Priority Tier 3: Static Fallback JSON with cache-busting
     if (!data) {
       try {
         data = await loadLocalJson();
@@ -250,14 +371,6 @@
       } catch (err) {
         errorMessage = err?.message || "Local JSON unavailable";
         console.error("[VectorLine DB] Could not load site-data.json:", err);
-      }
-    }
-
-    if (previewDraft) {
-      const draft = loadJson(KEYS.draft, null);
-      if (draft && draft.studio_settings) {
-        data = normalizeData(draft);
-        source = "local_draft";
       }
     }
 
@@ -947,6 +1060,14 @@
     deleteMember,
     seedAllToSupabase,
     uploadMediaFile,
+    isLiveDraftEnabled,
+    saveLiveDraft,
+    disableLiveDraftPreview,
+    clearLiveDraft,
+    getGithubConfig,
+    saveGithubConfig,
+    publishDataToGithub,
+    uploadMediaToGithub,
     normalizeData
   };
 

@@ -642,23 +642,46 @@
     `;
   }
 
-  /* ---------------- Tab 5: Backup, Export & Supabase Sync ---------------- */
+  /* ---------------- Tab 5: Dual Publishing (GitHub API + Supabase + Backup) ---------------- */
   function renderBackupTab(panel) {
+    const gh = DB.getGithubConfig();
     panel.innerHTML = `
       <div class="publish-grid">
+        <div class="publish-card full">
+          <h3>انتشار مستقیم در GitHub Pages (بدون نیاز به Supabase)</h3>
+          <p>تغییرات <code>site-data.json</code> و تصاویر آپلودشده را مستقیماً در مخزن <code>vectorline-studio/vectorline-studio.github.io</code> commit و منتشر کنید.</p>
+          <div class="github-grid">
+            <div class="github-field"><label>Owner</label><input id="gh-owner" value="${esc(gh.owner)}" /></div>
+            <div class="github-field"><label>Repository</label><input id="gh-repo" value="${esc(gh.repo)}" /></div>
+            <div class="github-field"><label>Branch</label><input id="gh-branch" value="${esc(gh.branch)}" /></div>
+            <div class="github-field"><label>Data Path</label><input id="gh-path" value="${esc(gh.dataPath)}" /></div>
+            <div class="github-field full">
+              <label>GitHub Personal Access Token (Fine-grained PAT — فقط روی همین مرورگر ذخیره می‌شود)</label>
+              <input id="gh-token" type="password" value="${esc(gh.token)}" placeholder="github_pat_..." />
+            </div>
+          </div>
+          <div class="export-actions" style="margin-top:14px">
+            <button type="button" class="btn btn-secondary btn-sm" id="save-gh-cfg-btn">ذخیره تنظیمات GitHub</button>
+            <button type="button" class="btn btn-primary btn-sm" id="publish-gh-btn">انتشار مستقیم site-data.json در GitHub ↗</button>
+          </div>
+          <div class="github-warning">
+            توکن PAT فقط داخل <code>localStorage</code> همین مرورگر نگهداری می‌شود و هرگز داخل فایل‌های سایت یا مخزن قرار نمی‌گیرد. برای آپلود مستقیم آواتار یا کاور پروژه به GitHub نیز ابتدا این تنظیمات را ذخیره کنید.
+          </div>
+        </div>
+
         <div class="publish-card">
           <h3>خروجی و بازیابی site-data.json</h3>
           <p>فایل مرجع آفلاین/fallback سایت را دانلود کنید یا از یک نسخه پشتیبان بازیابی نمایید.</p>
           <div class="export-actions">
             <button type="button" class="btn btn-primary btn-sm" id="export-json-btn">دانلود site-data.json</button>
             <button type="button" class="btn btn-secondary btn-sm" id="import-json-btn">بازیابی از فایل JSON</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="preview-site-btn">پیش‌نمایش زنده ↗</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="preview-site-btn">باز کردن پیش‌نمایش زنده ↗</button>
           </div>
         </div>
 
         <div class="publish-card">
           <h3>انتقال / Seed کل داده‌ها به Supabase</h3>
-          <p>پس از اجرای <code>supabase-schema.sql</code> و تنظیم کلیدها در <code>config.js</code>، با یک کلیک تمام تنظیمات، پروژه‌ها و اعضا را به دیتابیس ابری منتقل کنید.</p>
+          <p>پس از اجرای <code>supabase-schema.sql</code> و تنظیم کلیدها در <code>config.js</code>، با یک کلیک تمام تنظیمات، پروژه‌ها و هر ۳ عضو را به دیتابیس ابری منتقل کنید.</p>
           <div class="export-actions">
             <button type="button" class="btn btn-primary btn-sm" id="seed-supabase-btn" ${MODE === "supabase" ? "" : "disabled"}>ارسال کل داده‌ها به Supabase</button>
           </div>
@@ -666,6 +689,50 @@
         </div>
       </div>
     `;
+  }
+
+  /* ---------------- Built-In Live Split-View Preview Drawer ---------------- */
+  let CURRENT_PREVIEW_URL = "./index.html?preview=1";
+  function renderPreviewTabs() {
+    const wrap = document.getElementById("live-preview-tabs");
+    if (!wrap) return;
+    if (ROLE === "member") {
+      const ownUrl = `./resume.html?member=${encodeURIComponent(CURRENT_MEMBER_SLUG)}&preview=1`;
+      CURRENT_PREVIEW_URL = ownUrl;
+      wrap.innerHTML = `<button type="button" class="btn btn-primary btn-sm" data-preview-url="${esc(ownUrl)}">رزومه من (${esc(CURRENT_MEMBER_SLUG)})</button>`;
+      return;
+    }
+    const items = [
+      { url: "./index.html?preview=1", label: "استودیو (index)" },
+      ...(DATA?.members || []).map(m => ({
+        url: `./resume.html?member=${encodeURIComponent(m.slug)}&preview=1`,
+        label: m.name?.fa?.split(" ").slice(-1)[0] || m.slug
+      }))
+    ];
+    wrap.innerHTML = items.map(it =>
+      `<button type="button" class="btn btn-sm ${it.url === CURRENT_PREVIEW_URL ? "btn-primary" : "btn-secondary"}" data-preview-url="${esc(it.url)}">${esc(it.label)}</button>`
+    ).join("");
+  }
+
+  function reloadPreviewIframe(url) {
+    if (url) CURRENT_PREVIEW_URL = url;
+    const iframe = document.getElementById("live-preview-iframe");
+    if (!iframe) return;
+    const sep = CURRENT_PREVIEW_URL.includes("?") ? "&" : "?";
+    iframe.src = `${CURRENT_PREVIEW_URL}${sep}_ts=${Date.now()}`;
+    renderPreviewTabs();
+  }
+
+  function setLivePreviewDrawer(open) {
+    const drawer = document.getElementById("live-preview-drawer");
+    const backdrop = document.getElementById("live-preview-backdrop");
+    drawer?.classList.toggle("open", open);
+    backdrop?.classList.toggle("open", open);
+    drawer?.setAttribute("aria-hidden", String(!open));
+    if (open) {
+      DB.saveLiveDraft(DATA, true);
+      reloadPreviewIframe(CURRENT_PREVIEW_URL);
+    }
   }
 
   /* ---------------- Save Active Tab Handler ---------------- */
@@ -749,10 +816,29 @@
         if (ACTIVE_TAB === "studio") collectStudioTab();
         else if (ACTIVE_TAB === "projects") collectProjectsTab();
         else if (ACTIVE_TAB === "my-resume") collectMemberResumeTab();
-        DB.safeSet(DB.KEYS.draft, JSON.stringify(DATA));
-        setSaveState("پیش‌نویس ذخیره شد");
-        showToast("پیش‌نویس محلی ذخیره شد.");
+        DB.saveLiveDraft(DATA, true);
+        setSaveState("پیش‌نمایش زنده ذخیره شد ✓");
+        showToast("پیش‌نمایش زنده ذخیره شد — صفحات سایت و پنل پیش‌نمایش به‌روزرسانی شدند.");
+        if (document.getElementById("live-preview-drawer")?.classList.contains("open")) {
+          reloadPreviewIframe(CURRENT_PREVIEW_URL);
+        }
       } catch (err) { showToast(`خطای JSON: ${err.message}`); }
+    });
+
+    document.getElementById("open-live-preview-btn")?.addEventListener("click", () => {
+      try {
+        if (ACTIVE_TAB === "studio") collectStudioTab();
+        else if (ACTIVE_TAB === "projects") collectProjectsTab();
+        else if (ACTIVE_TAB === "my-resume") collectMemberResumeTab();
+      } catch { /* ignore */ }
+      setLivePreviewDrawer(true);
+    });
+    document.getElementById("close-live-preview")?.addEventListener("click", () => setLivePreviewDrawer(false));
+    document.getElementById("live-preview-backdrop")?.addEventListener("click", () => setLivePreviewDrawer(false));
+    document.getElementById("refresh-preview-iframe")?.addEventListener("click", () => reloadPreviewIframe());
+    document.getElementById("open-preview-newtab")?.addEventListener("click", () => {
+      DB.saveLiveDraft(DATA, true);
+      window.open(CURRENT_PREVIEW_URL, "_blank", "noopener");
     });
 
     document.getElementById("primary-save-btn")?.addEventListener("click", handlePrimarySave);
@@ -898,6 +984,47 @@
         return;
       }
 
+      const prevTab = e.target.closest("[data-preview-url]");
+      if (prevTab) {
+        reloadPreviewIframe(prevTab.getAttribute("data-preview-url"));
+        return;
+      }
+
+      if (e.target.closest("#save-gh-cfg-btn")) {
+        DB.saveGithubConfig({
+          owner: document.getElementById("gh-owner")?.value,
+          repo: document.getElementById("gh-repo")?.value,
+          branch: document.getElementById("gh-branch")?.value,
+          dataPath: document.getElementById("gh-path")?.value,
+          token: document.getElementById("gh-token")?.value
+        });
+        showToast("تنظیمات GitHub API ذخیره شد.");
+        return;
+      }
+
+      if (e.target.closest("#publish-gh-btn")) {
+        const cfg = {
+          owner: document.getElementById("gh-owner")?.value,
+          repo: document.getElementById("gh-repo")?.value,
+          branch: document.getElementById("gh-branch")?.value,
+          dataPath: document.getElementById("gh-path")?.value,
+          token: document.getElementById("gh-token")?.value
+        };
+        DB.saveGithubConfig(cfg);
+        if (!cfg.token) { showToast("لطفاً ابتدا GitHub PAT را وارد کنید."); return; }
+        try {
+          setSaveState("در حال انتشار در GitHub...");
+          await DB.publishDataToGithub(DATA);
+          DB.clearLiveDraft();
+          setSaveState("منتشر شد در GitHub ✓");
+          showToast("فایل site-data.json با موفقیت در GitHub Pages منتشر شد! (حدود ۱ دقیقه بعد زنده می‌شود)");
+        } catch (err) {
+          setSaveState("خطای GitHub API", true);
+          showToast(`خطا در انتشار GitHub: ${err.message}`);
+        }
+        return;
+      }
+
       if (e.target.closest("#export-json-btn")) {
         UI.downloadTextFile("site-data.json", JSON.stringify(DATA, null, 2) + "\n");
         showToast("فایل site-data.json دانلود شد.");
@@ -908,7 +1035,7 @@
         return;
       }
       if (e.target.closest("#preview-site-btn")) {
-        DB.safeSet(DB.KEYS.draft, JSON.stringify(DATA));
+        DB.saveLiveDraft(DATA, true);
         window.open("./index.html?preview=1", "_blank", "noopener");
         return;
       }
@@ -941,6 +1068,7 @@
         const file = e.target.files?.[0];
         if (!file) return;
         const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const repoPath = `assets/img/members/${EDITING_MEMBER_SLUG}/avatar.${ext}`;
         if (MODE === "supabase") {
           try {
             showToast("در حال آپلود تصویر در Supabase Storage...");
@@ -949,13 +1077,22 @@
             document.getElementById("member-avatar-preview").src = url;
             showToast("تصویر با موفقیت آپلود شد! دکمه «ذخیره تغییرات» را بزنید.");
           } catch (err) { showToast(`خطا در آپلود: ${err.message}`); }
+        } else if (DB.getGithubConfig().token) {
+          try {
+            showToast("در حال آپلود مستقیم آواتار در GitHub...");
+            await DB.uploadMediaToGithub(file, repoPath);
+            document.getElementById("m-avatar").value = repoPath;
+            const reader = new FileReader();
+            reader.onload = () => { document.getElementById("member-avatar-preview").src = reader.result; };
+            reader.readAsDataURL(file);
+            showToast(`آواتار در ${repoPath} آپلود شد! حالا site-data.json را منتشر کنید.`);
+          } catch (err) { showToast(`خطا در آپلود GitHub: ${err.message}`); }
         } else {
-          const suggested = `assets/img/members/${EDITING_MEMBER_SLUG}/avatar.${ext}`;
-          document.getElementById("m-avatar").value = suggested;
+          document.getElementById("m-avatar").value = repoPath;
           const reader = new FileReader();
           reader.onload = () => { document.getElementById("member-avatar-preview").src = reader.result; };
           reader.readAsDataURL(file);
-          showToast(`پیش‌نمایش آماده شد؛ فایل را در ${suggested} قرار دهید.`);
+          showToast(`پیش‌نمایش آماده شد؛ فایل را در ${repoPath} قرار دهید.`);
         }
         return;
       }
@@ -965,6 +1102,7 @@
         if (!file) return;
         const proj = DATA.studio_projects[editingProjectIndex];
         const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const repoPath = proj ? `assets/img/projects/${proj.id}/cover.${ext}` : "";
         if (MODE === "supabase" && proj) {
           try {
             showToast("در حال آپلود کاور پروژه...");
@@ -972,10 +1110,16 @@
             document.getElementById("p-cover").value = url;
             showToast("کاور آپلود شد! دکمه ذخیره را بزنید.");
           } catch (err) { showToast(`خطا: ${err.message}`); }
+        } else if (proj && DB.getGithubConfig().token) {
+          try {
+            showToast("در حال آپلود مستقیم کاور در GitHub...");
+            await DB.uploadMediaToGithub(file, repoPath);
+            document.getElementById("p-cover").value = repoPath;
+            showToast(`کاور در ${repoPath} آپلود شد!`);
+          } catch (err) { showToast(`خطا در آپلود GitHub: ${err.message}`); }
         } else if (proj) {
-          const suggested = `assets/img/projects/${proj.id}/cover.${ext}`;
-          document.getElementById("p-cover").value = suggested;
-          showToast(`مسیر پیشنهادی درج شد: ${suggested}`);
+          document.getElementById("p-cover").value = repoPath;
+          showToast(`مسیر پیشنهادی درج شد: ${repoPath}`);
         }
       }
     });

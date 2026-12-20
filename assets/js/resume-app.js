@@ -1,7 +1,8 @@
 /**
  * =========================================================================
- * VectorLine Studio — Standalone Personal & Multi-Member Resume Engine
- * Handles `resume.html?member=<slug>` (defaults to `sajjadi`).
+ * VectorLine Studio — Executive Personal & Multi-Member Resume Engine
+ * Handles `resume.html?member=<slug>` for all co-equal members:
+ * sajjadi | toghyani | ramezani (and any member added via Control Room).
  * =========================================================================
  */
 (() => {
@@ -16,6 +17,7 @@
   let S = {};
   let MEMBER = null;
   let MEMBER_PROJECTS = [];
+  let USING_SHARED_PROJECTS = false;
 
   const state = {
     lang: DB.safeGet(DB.KEYS.lang) === "en" ? "en" : "fa",
@@ -93,7 +95,6 @@
     setMeta("#twitter-description", desc);
     document.getElementById("canonical-link")?.setAttribute("href", canonUrl);
 
-    // Update Person JSON-LD dynamically
     const ldEl = document.getElementById("person-json-ld");
     if (ldEl) {
       const skillsFlat = (MEMBER.skills || []).flatMap(g => (g.items || []).map(i => i.name));
@@ -103,13 +104,13 @@
         "@type": "Person",
         name: MEMBER.name?.en || MEMBER.name?.fa || "",
         alternateName: MEMBER.name?.fa || "",
-        jobTitle: MEMBER.headline?.en || MEMBER.headline?.fa || "",
+        jobTitle: MEMBER.studio_role?.en || MEMBER.headline?.en || "",
         description: MEMBER.bio?.en || MEMBER.bio?.fa || "",
         url: canonUrl,
         image: MEMBER.avatar_url ? `https://vectorline-studio.github.io/${MEMBER.avatar_url.replace(/^\/+/, "")}` : undefined,
         knowsAbout: skillsFlat.length ? skillsFlat : undefined,
         sameAs: sameAs.length ? sameAs : undefined,
-        worksFor: {
+        memberOf: {
           "@type": "Organization",
           name: "VectorLine Studio",
           alternateName: "استودیو وکتورلاین",
@@ -124,10 +125,10 @@
   function renderNotFound(requestedSlug) {
     const rp = S.ui?.resumePage || {};
     document.getElementById("resume-header-name").textContent = t(S.brand_name) || "VectorLine Studio";
-    document.getElementById("resume-header-sub").textContent = state.lang === "fa" ? "دایرکتوری رزومه اعضا" : "Member Resumes";
+    document.getElementById("resume-header-sub").textContent = state.lang === "fa" ? "اعضای استودیو" : "Team Resumes";
     document.getElementById("header-a4-btn").hidden = true;
-    document.getElementById("desktop-nav").innerHTML = "";
-    ["tshaped-section", "timeline-section", "skills-section", "projects-section"].forEach(id => {
+    document.getElementById("resume-jump-wrap").hidden = true;
+    ["tshaped-section", "timeline-section", "skills-section", "certifications-section", "projects-section"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.hidden = true;
     });
@@ -144,46 +145,35 @@
         <p style="color:var(--text-secondary);max-width:48ch">${esc(t(rp.notFoundDesc))} <code class="font-mono" style="color:var(--accent-cyan-bright)">${esc(requestedSlug)}</code></p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-block-start:8px">
           ${linksHtml}
-          <a href="./index.html" class="btn btn-secondary btn-sm">${ICONS.arrowBack}<span>${esc(t(rp.backToStudio) || "Back to VectorLine Studio")}</span></a>
+          <a href="./index.html" class="btn btn-secondary btn-sm">${ICONS.arrowBack}<span>${esc(t(rp.backToStudio))}</span></a>
         </div>
       </div>
     `;
     renderFooter();
   }
 
-  /* ---------------- Header Navigation ---------------- */
+  /* ---------------- Header ---------------- */
   function renderHeader() {
     const rp = S.ui?.resumePage || {};
     document.getElementById("resume-header-name").textContent = t(MEMBER.name);
     document.getElementById("resume-header-sub").textContent = t(S.brand_name) || "VectorLine Studio";
+    document.getElementById("header-studio-back-label").textContent = t(rp.backToStudio) || (state.lang === "fa" ? "استودیو وکتورلاین" : "VectorLine Studio");
     document.getElementById("header-a4-btn").hidden = false;
-    document.getElementById("header-a4-label").textContent = state.lang === "fa" ? "رزومه A4 (PDF)" : "A4 Resume (PDF)";
-
-    const links = [
-      { href: "#timeline-section", fa: "سوابق و تحصیلات", en: "Experience" },
-      { href: "#skills-section", fa: "مهارت‌ها", en: "Skills" },
-      { href: "#projects-section", fa: "پروژه‌ها", en: "Projects" }
-    ];
-    if (MEMBER.t_shaped_card) {
-      links.unshift({ href: "#tshaped-section", fa: "مزیت چندبعدی", en: "T-Shaped Edge" });
-    }
-    document.getElementById("desktop-nav").innerHTML = links.map(l =>
-      `<a href="${l.href}" class="nav-link">${esc(t(l))}</a>`
-    ).join("") + `<a href="./index.html" class="nav-link">${esc(t(rp.backToStudio))}</a>`;
+    document.getElementById("header-a4-label").textContent = state.lang === "fa" ? "رزومه A4" : "A4 PDF";
   }
 
-  /* ---------------- Member Switcher + Personal Hero Bento ---------------- */
+  /* ---------------- 1. Top Member Switcher Pill Bar + 2. Executive Bento Hero + 3-Card Quick Facts ---------------- */
   function renderHero() {
     const rp = S.ui?.resumePage || {};
     const c = MEMBER.contact || {};
     const publicMembers = DB.getPublicMembers(DATA);
 
     const switcherHtml = publicMembers.length > 1 ? `
-      <div class="glass-card resume-member-switcher">
-        <span style="font-size:12px;color:var(--text-muted);font-weight:700">${esc(t(rp.switcherLabel))}</span>
+      <div class="glass-card resume-member-switcher top-bar-pill" role="navigation" aria-label="Team Members">
+        <span style="font-size:12px;color:var(--text-muted);font-weight:700;padding-inline:6px">${esc(t(rp.switcherLabel))}</span>
         <div class="switcher-pills">
           ${publicMembers.map(m => `
-            <a href="./resume.html?member=${encodeURIComponent(m.slug)}" class="switcher-pill ${m.slug === MEMBER.slug ? "active" : ""}">
+            <a href="./resume.html?member=${encodeURIComponent(m.slug)}" class="switcher-pill ${m.slug === MEMBER.slug ? "active" : ""}" aria-current="${m.slug === MEMBER.slug ? "page" : "false"}">
               <img class="switcher-avatar" ${smartImgAttrs(m.avatar_url, [m.fallback_avatar || "assets/img/placeholders/avatar.svg"])} alt="" />
               <span>${esc(t(m.name))}</span>
             </a>
@@ -192,12 +182,22 @@
       </div>
     ` : "";
 
-    const factsHtml = (MEMBER.facts || []).map(f => `
-      <div class="bio-fact">
-        <div class="bio-fact-label">${esc(t(f.label))}</div>
-        <div class="bio-fact-val">${esc(t(f.value))}</div>
+    const rawFacts = Array.isArray(MEMBER.facts) ? MEMBER.facts.slice(0, 3) : [];
+    const highlightIcons = ["cpu", "award", "globe"];
+    const highlightTones = ["", "violet", "emerald"];
+    const highlightsHtml = rawFacts.length ? `
+      <div class="resume-highlights-strip reveal">
+        ${rawFacts.map((f, idx) => `
+          <div class="glass-card glow-card ${idx === 1 ? "glow-violet" : ""} resume-highlight-card">
+            <div class="resume-highlight-icon ${highlightTones[idx % 3]}">${ICONS[highlightIcons[idx % 3]]}</div>
+            <div>
+              <div class="resume-highlight-label">${esc(t(f.label))}</div>
+              <div class="resume-highlight-val">${esc(t(f.value))}</div>
+            </div>
+          </div>
+        `).join("")}
       </div>
-    `).join("");
+    ` : "";
 
     document.getElementById("resume-hero-container").innerHTML = `
       ${switcherHtml}
@@ -206,62 +206,79 @@
         <div class="glass-card glow-card glow-dual resume-hero-main">
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block-end:14px">
-              <a href="./index.html" class="resume-topbar-back">
-                ${ICONS.arrowBack}
-                <span>${esc(t(rp.backToStudio))}</span>
-              </a>
               ${MEMBER.availability ? `<span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span><span>${esc(t(MEMBER.availability))}</span></span>` : ""}
+              <span class="tag-pill">${esc(t(S.ui?.sections?.team?.memberBadge) || (state.lang === "fa" ? "عضو اصلی وکتورلاین" : "Core Member"))}</span>
             </div>
 
-            <h1 class="hero-title" style="font-size:clamp(2rem,4.4vw,3.3rem)">${esc(t(MEMBER.name))}</h1>
-            <p style="font-size:clamp(1rem,1.8vw,1.18rem);color:var(--accent-cyan-bright);font-weight:700;margin-block-start:10px;line-height:1.55">${esc(t(MEMBER.headline))}</p>
-            <p class="hero-lead" style="margin-block-start:14px">${esc(t(MEMBER.bio))}</p>
-
-            <div class="hero-cta-row" style="margin-block-start:22px">
-              <button type="button" class="btn btn-primary btn-lg" id="open-a4-primary-btn">
-                ${ICONS.file}
-                <span>${esc(t(rp.viewA4Btn))}</span>
-              </button>
-              <button type="button" class="btn btn-secondary btn-lg" id="copy-resume-link-btn">
-                ${ICONS.link}
-                <span>${esc(t(rp.copyLinkBtn))}</span>
-              </button>
-              <a href="./index.html" class="btn btn-ghost btn-sm">
-                ${ICONS.globe}
-                <span>${esc(t(S.brand_name))}</span>
-              </a>
-            </div>
+            <h1 class="hero-title" style="font-size:clamp(2rem,4.4vw,3.35rem)">${esc(t(MEMBER.name))}</h1>
+            <p style="font-size:clamp(0.98rem,1.8vw,1.16rem);color:var(--accent-cyan-bright);font-weight:700;margin-block-start:10px;line-height:1.58">${esc(t(MEMBER.headline))}</p>
+            ${MEMBER.university_badge ? `<div class="iut-badge" style="margin-block-start:14px;display:inline-flex">${ICONS.award}<span>${esc(t(MEMBER.university_badge))}</span></div>` : ""}
+            <p class="hero-lead" style="margin-block-start:16px">${esc(t(MEMBER.bio))}</p>
           </div>
 
-          ${factsHtml ? `<div class="bio-facts" style="margin-block-start:8px">${factsHtml}</div>` : ""}
+          <div class="hero-cta-row" style="margin-block-start:12px">
+            <button type="button" class="btn btn-primary btn-lg" id="open-a4-primary-btn">
+              ${ICONS.file}
+              <span>${esc(t(rp.viewA4Btn))}</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="copy-resume-link-btn">
+              ${ICONS.link}
+              <span>${esc(t(rp.copyLinkBtn))}</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="copy-exec-summary-btn">
+              ${ICONS.copy}
+              <span>${esc(t(rp.copySummaryBtn))}</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Static Personal Portrait Card (NO click-to-upload file picker!) -->
+        <!-- Framed Squircle Portrait (NO public click-to-upload file picker!) -->
         <aside class="glass-card glow-card resume-hero-side">
-          <div class="avatar-frame is-static" style="cursor:default">
-            <div class="avatar-inner">
+          <div class="resume-squircle-frame">
+            <div class="resume-squircle-inner">
               <img ${smartImgAttrs(MEMBER.avatar_url, [MEMBER.fallback_avatar || "assets/img/placeholders/avatar.svg"])} alt="${esc(t(MEMBER.name))}" />
             </div>
           </div>
-          ${MEMBER.studio_role ? `<p style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.6">${esc(t(MEMBER.studio_role))}</p>` : ""}
-          ${MEMBER.university_badge ? `<div class="iut-badge">${ICONS.award}<span>${esc(t(MEMBER.university_badge))}</span></div>` : ""}
+          ${MEMBER.studio_role ? `<p style="font-size:13px;font-weight:700;color:var(--text-primary);line-height:1.65;max-width:26ch">${esc(t(MEMBER.studio_role))}</p>` : ""}
           ${MEMBER.location_short ? `<span class="hero-location" style="justify-content:center">${ICONS.pin}<span>${esc(t(MEMBER.location_short))}</span></span>` : ""}
 
-          <div class="profile-socials" style="margin-block-start:6px">
+          <div class="profile-socials" style="margin-block-start:4px">
             ${c.baleUsername ? `<a class="icon-btn" href="https://ble.ir/${esc(c.baleUsername)}" target="_blank" rel="noopener noreferrer" aria-label="Bale (بله)" title="Bale (بله)">${ICONS.bale}</a>` : ""}
             ${c.telegramUsername ? `<a class="icon-btn" href="https://t.me/${esc(c.telegramUsername)}" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">${ICONS.send}</a>` : ""}
             ${c.whatsappNumber ? `<a class="icon-btn" href="https://wa.me/${esc(c.whatsappNumber)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">${ICONS.whatsapp}</a>` : ""}
             ${c.email ? `<a class="icon-btn" href="mailto:${esc(c.email)}" aria-label="Email" title="Email">${ICONS.mail}</a>` : ""}
             ${c.github ? `<a class="icon-btn" href="${esc(c.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">${ICONS.github}</a>` : ""}
             ${c.linkedin ? `<a class="icon-btn" href="${esc(c.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">${ICONS.linkedin}</a>` : ""}
-            ${c.driveShowcase ? `<a class="icon-btn" href="${esc(c.driveShowcase)}" target="_blank" rel="noopener noreferrer" aria-label="Drive Archive" title="Drive Archive">${ICONS.folder}</a>` : ""}
           </div>
         </aside>
       </div>
+
+      ${highlightsHtml}
     `;
   }
 
-  /* ---------------- T-Shaped Multidisciplinary System Builder Card ---------------- */
+  /* ---------------- 3. Sticky Section Sub-Navigation Jump Bar ---------------- */
+  function renderJumpBar() {
+    const isFa = state.lang === "fa";
+    const items = [
+      { id: "overview-section", show: true, fa: "درباره و توانمندی‌ها", en: "Overview" },
+      { id: "tshaped-section", show: Boolean(MEMBER.t_shaped_card?.pillars?.length), fa: "مزیت چندبعدی", en: "T-Shaped Edge" },
+      { id: "timeline-section", show: Boolean(MEMBER.timeline?.length), fa: "سوابق و تحصیلات", en: "Timeline" },
+      { id: "skills-section", show: Boolean(MEMBER.skills?.length), fa: "مهارت‌ها و ابزارها", en: "Skills" },
+      { id: "certifications-section", show: Boolean(MEMBER.certifications?.length), fa: "گواهی‌نامه‌ها", en: "Certifications" },
+      { id: "projects-section", show: MEMBER_PROJECTS.length > 0, fa: "نمونه کارهای مرتبط", en: "Projects" }
+    ].filter(x => x.show);
+
+    const wrap = document.getElementById("resume-jump-wrap");
+    const bar = document.getElementById("resume-jump-bar");
+    if (!wrap || !bar) return;
+    wrap.hidden = false;
+    bar.innerHTML = items.map((it, idx) =>
+      `<a href="#${it.id}" class="jump-link ${idx === 0 ? "active" : ""}" data-jump="${it.id}">${esc(isFa ? it.fa : it.en)}</a>`
+    ).join("");
+  }
+
+  /* ---------------- T-Shaped Card ---------------- */
   function renderTShapedCard() {
     const sec = document.getElementById("tshaped-section");
     const card = MEMBER.t_shaped_card;
@@ -270,15 +287,6 @@
       return;
     }
     if (sec) sec.hidden = false;
-
-    const pillarsHtml = card.pillars.map(pl => `
-      <div class="tshaped-pillar ${esc(pl.tone || "cyan")}">
-        <div class="dept-icon ${esc(pl.tone || "cyan")}">${ICONS[pl.icon] || ICONS.spark}</div>
-        <h4>${esc(t(pl.title))}</h4>
-        <p>${esc(t(pl.desc))}</p>
-      </div>
-    `).join("");
-
     document.getElementById("tshaped-container").innerHTML = `
       <div class="glass-card glow-card glow-dual tshaped-card reveal">
         <div class="tshaped-head">
@@ -288,17 +296,24 @@
             <p class="tshaped-summary">${esc(t(card.summary))}</p>
           </div>
         </div>
-        <div class="tshaped-pillars">${pillarsHtml}</div>
+        <div class="tshaped-pillars">
+          ${card.pillars.map(pl => `
+            <div class="tshaped-pillar ${esc(pl.tone || "cyan")}">
+              <div class="dept-icon ${esc(pl.tone || "cyan")}">${ICONS[pl.icon] || ICONS.spark}</div>
+              <h4>${esc(t(pl.title))}</h4>
+              <p>${esc(t(pl.desc))}</p>
+            </div>
+          `).join("")}
+        </div>
       </div>
     `;
   }
 
-  /* ---------------- Career & Academic Timeline + Certifications ---------------- */
-  function renderTimelineAndCerts() {
+  /* ---------------- 4. Visual Career & Academic Timeline (Glowing Vertical Rail) ---------------- */
+  function renderTimeline() {
     const sec = document.getElementById("timeline-section");
     const tl = MEMBER.timeline || [];
-    const certs = MEMBER.certifications || [];
-    if (!tl.length && !certs.length) {
+    if (!tl.length) {
       if (sec) sec.hidden = true;
       return;
     }
@@ -306,58 +321,33 @@
     const isFa = state.lang === "fa";
 
     const tlHtml = tl.map(item => `
-      <article class="glass-card timeline-item type-${esc(item.type || "work")} reveal">
+      <article class="glass-card glow-card ${item.type === "org" ? "glow-violet" : ""} exec-tl-item type-${esc(item.type || "work")} reveal">
+        <span class="exec-tl-node" aria-hidden="true"></span>
         <div class="timeline-meta">
           <span class="timeline-date">${esc(t(item.date))}</span>
-          <span class="timeline-type">${esc(t(item.typeLabel))}</span>
+          <span class="exec-tl-badge">${esc(t(item.typeLabel))}</span>
         </div>
-        <h3 class="timeline-title">${esc(t(item.title))}</h3>
+        <h3 class="timeline-title" style="margin-block-start:8px">${esc(t(item.title))}</h3>
         <div class="timeline-org">${esc(t(item.org))}</div>
-        <ul class="timeline-bullets">
+        <ul class="timeline-bullets" style="margin-block-start:8px">
           ${(item.bullets?.[state.lang] || item.bullets?.fa || []).map(b => `<li>${esc(b)}</li>`).join("")}
         </ul>
       </article>
     `).join("");
 
-    const certsHtml = certs.map((c, idx) => `
-      <button type="button" class="glass-card glow-card glow-violet cert-card is-clickable reveal" data-open-cert="${idx}">
-        <div class="cert-icon">${ICONS.award}</div>
-        <div>
-          <div class="cert-code">${esc(c.code || "")}</div>
-          <h4 class="cert-title">${esc(t(c.title))}</h4>
-          <p class="cert-issuer">${esc(t(c.issuer))}</p>
-          <span class="cert-preview-link">${ICONS.eye}<span>${isFa ? "مشاهده تصویر گواهی" : "View Certificate"}</span></span>
-        </div>
-      </button>
-    `).join("");
-
     document.getElementById("timeline-container").innerHTML = `
       <div class="section-head reveal">
         <div class="section-head-text">
-          <div class="section-eyebrow">EXPERIENCE &amp; EDUCATION</div>
-          <h2 class="section-title">${isFa ? "سوابق شغلی، تحصیلات و گواهی‌نامه‌ها" : "Career Timeline, Education & Certifications"}</h2>
-          <p class="section-subtitle">${isFa ? "مسیر آکادمیک، تجربه‌های عملی و دستاوردهای علمی ثبت‌شده." : "Academic background, industry experience, and verified technical achievements."}</p>
+          <div class="section-eyebrow">CAREER &amp; EDUCATION</div>
+          <h2 class="section-title">${isFa ? "سوابق شغلی، اجرایی و تحصیلی" : "Career & Academic Timeline"}</h2>
+          <p class="section-subtitle">${isFa ? "مسیر رشد تخصصی، تجربه‌های اجرایی و پیشینه دانشگاهی." : "Verified professional roles, team milestones, and academic progression."}</p>
         </div>
       </div>
-
-      <div class="resume-grid">
-        <div class="timeline-list">${tlHtml || `<div class="glass-card" style="padding:20px;color:var(--text-muted)">${isFa ? "هنوز سابقه ثبت نشده است." : "No timeline entries yet."}</div>`}</div>
-        <div class="cert-stack">
-          ${certs.length ? `<h3 style="font-size:1.05rem;font-weight:800;margin-block-end:2px">${isFa ? "گواهی‌نامه‌ها و افتخارات علمی" : "Certifications & Honors"}</h3>${certsHtml}` : ""}
-          <div class="glass-card print-cta-card reveal">
-            <h4>${isFa ? "نسخه رسمی و قابل چاپ رزومه (A4)" : "Executive A4 Resume (PDF)"}</h4>
-            <p>${isFa ? "نمایش مستقیم رزومه روی صفحه (سازگار با مرورگر داخلی بله، تلگرام و واتساپ) به‌همراه ذخیره PDF و کپی خلاصه مدیریتی." : "Open the clean A4 resume reader directly in-app (WebView-friendly), print to PDF, or copy an executive summary."}</p>
-            <button type="button" class="btn btn-primary" data-action="open-a4">
-              ${ICONS.file}
-              <span>${esc(t(S.ui?.resumePage?.viewA4Btn))}</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <div class="exec-timeline-rail">${tlHtml}</div>
     `;
   }
 
-  /* ---------------- Skills Matrix ---------------- */
+  /* ---------------- 5. Visual Categorized Skills Matrix (3-Segment Mastery Dots) ---------------- */
   function renderSkills() {
     const sec = document.getElementById("skills-section");
     const groups = MEMBER.skills || [];
@@ -372,6 +362,12 @@
       intermediate: isFa ? "متوسط" : "Intermediate",
       familiar: isFa ? "آشنا" : "Familiar"
     };
+    const dotCount = { advanced: 3, intermediate: 2, familiar: 1 };
+
+    const dotsHtml = (level) => {
+      const n = dotCount[level] || 2;
+      return `<span class="mastery-dots" aria-hidden="true">${[1, 2, 3].map(i => `<span class="mastery-dot ${i <= n ? `on ${esc(level)}` : ""}"></span>`).join("")}</span>`;
+    };
 
     const groupsHtml = groups.map(g => `
       <div class="glass-card glow-card ${g.tone === "violet" ? "glow-violet" : g.tone === "dual" ? "glow-dual" : ""} skill-group reveal">
@@ -384,10 +380,9 @@
         </div>
         <div class="skill-pills">
           ${(g.items || []).map(it => `
-            <span class="skill-pill ${esc(it.level)}">
-              <span class="level-dot ${esc(it.level)}" aria-hidden="true"></span>
+            <span class="skill-pill ${esc(it.level)}" title="${esc(lvls[it.level] || it.level)}">
               <span class="ltr-isolate">${esc(it.name)}</span>
-              <span class="skill-lvl">${esc(lvls[it.level] || it.level)}</span>
+              ${dotsHtml(it.level)}
             </span>
           `).join("")}
         </div>
@@ -397,21 +392,58 @@
     document.getElementById("skills-container").innerHTML = `
       <div class="section-head reveal">
         <div class="section-head-text">
-          <div class="section-eyebrow">SKILLS MATRIX</div>
-          <h2 class="section-title">${isFa ? "ماتریس مهارت‌ها و ابزارها" : "Skills & Tools Matrix"}</h2>
-          <p class="section-subtitle">${isFa ? "سطح تسلط عملی در حوزه‌های فنی، نرم‌افزاری و خلاقانه." : "Practical proficiency across engineering, software, and creative tooling."}</p>
+          <div class="section-eyebrow">SKILLS &amp; TOOLING</div>
+          <h2 class="section-title">${isFa ? "ماتریس مهارت‌ها و ابزارها" : "Visual Skills & Tools Matrix"}</h2>
+          <p class="section-subtitle">${isFa ? "سطح تسلط عملی هر ابزار با شاخص سه‌بخشی نمایش داده شده است." : "Practical proficiency shown with a clean 3-segment visual mastery gauge."}</p>
         </div>
         <div class="skills-legend">
-          <span class="legend-item"><span class="level-dot advanced"></span>${lvls.advanced}</span>
-          <span class="legend-item"><span class="level-dot intermediate"></span>${lvls.intermediate}</span>
-          <span class="legend-item"><span class="level-dot familiar"></span>${lvls.familiar}</span>
+          <span class="legend-item">${dotsHtml("advanced")}<span>${lvls.advanced}</span></span>
+          <span class="legend-item">${dotsHtml("intermediate")}<span>${lvls.intermediate}</span></span>
+          <span class="legend-item">${dotsHtml("familiar")}<span>${lvls.familiar}</span></span>
         </div>
       </div>
       <div class="skills-grid">${groupsHtml}</div>
     `;
   }
 
-  /* ---------------- Selected Projects Led/Contributed by This Member ---------------- */
+  /* ---------------- 6A. Interactive Certificate Cards with Thumbnail Previews ---------------- */
+  function renderCertifications() {
+    const sec = document.getElementById("certifications-section");
+    const certs = MEMBER.certifications || [];
+    if (!certs.length) {
+      if (sec) sec.hidden = true;
+      return;
+    }
+    if (sec) sec.hidden = false;
+    const isFa = state.lang === "fa";
+
+    const cards = certs.map((c, idx) => `
+      <button type="button" class="glass-card glow-card glow-violet cert-thumb-card reveal" data-open-cert="${idx}">
+        <div class="cert-thumb-media">
+          <img ${smartImgAttrs(c.image || c.fallbackImage, [c.fallbackImage || "assets/img/placeholders/cert-qbronze172.svg"])} alt="${esc(t(c.title))}" loading="lazy" decoding="async" />
+        </div>
+        <div class="cert-thumb-body">
+          <div class="cert-code">${esc(c.code || "")}</div>
+          <h3 class="cert-title">${esc(t(c.title))}</h3>
+          <p class="cert-issuer">${esc(t(c.issuer))}</p>
+          <span class="cert-preview-link" style="margin-block-start:auto;padding-block-start:6px">${ICONS.zoom}<span>${isFa ? "بزرگ‌نمایی گواهی" : "View Full Certificate"}</span></span>
+        </div>
+      </button>
+    `).join("");
+
+    document.getElementById("certifications-container").innerHTML = `
+      <div class="section-head reveal">
+        <div class="section-head-text">
+          <div class="section-eyebrow violet">CERTIFICATIONS &amp; HONORS</div>
+          <h2 class="section-title">${isFa ? "گواهی‌نامه‌ها و افتخارات علمی" : "Certifications & Honors"}</h2>
+          <p class="section-subtitle">${isFa ? "روی هر کارت کلیک کنید تا تصویر کامل مدرک در لایت‌باکس باز شود." : "Click any certificate card to open the full-resolution Lightbox viewer."}</p>
+        </div>
+      </div>
+      <div class="certs-thumb-grid">${cards}</div>
+    `;
+  }
+
+  /* ---------------- 6B. Contributed & Related Projects Grid (16:10 Cards) ---------------- */
   function renderProjects() {
     const sec = document.getElementById("projects-section");
     if (!MEMBER_PROJECTS.length) {
@@ -458,12 +490,13 @@
           <h2 class="section-title">${esc(t(rp.selectedProjectsTitle))}</h2>
           <p class="section-subtitle">${esc(t(rp.selectedProjectsSub))}</p>
         </div>
+        ${USING_SHARED_PROJECTS ? `<span class="tag-pill">${esc(t(rp.sharedProjectsBadge))}</span>` : ""}
       </div>
       <div class="portfolio-grid">${cards}</div>
     `;
   }
 
-  /* ---------------- Rich Case-Study Modal (Member Projects) ---------------- */
+  /* ---------------- Rich Case-Study Modal ---------------- */
   function openProjectModal(id) {
     const proj = MEMBER_PROJECTS.find(p => p.id === id);
     if (!proj) return;
@@ -507,20 +540,20 @@
     `) : "";
 
     const cs = proj.code_or_schematic || proj.codeOrSchematic;
-    let techHtml = "";
-    if (cs && cs.code) {
-      techHtml = `<div class="tech-artifact-card"><div class="tech-artifact-head"><span>${esc(t(cs.title) || cs.language || "Code")}</span><button type="button" class="btn btn-secondary btn-sm" data-copy-snippet>${ICONS.copy}<span>${esc(t(m.copyCode))}</span></button></div><pre class="tech-code-pre" id="modal-tech-code">${esc(cs.code)}</pre></div>`;
-    }
+    const techHtml = (cs && cs.code) ? `
+      <div class="tech-artifact-card">
+        <div class="tech-artifact-head">
+          <span>${esc(t(cs.title) || cs.language || "Code")}</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-snippet>${ICONS.copy}<span>${esc(t(m.copyCode))}</span></button>
+        </div>
+        <pre class="tech-code-pre" id="modal-tech-code">${esc(cs.code)}</pre>
+      </div>` : "";
 
     const extUrl = proj.live_url || proj.drive_url || "";
-    const dialog = document.getElementById("project-modal-dialog");
-    dialog.innerHTML = `
+    document.getElementById("project-modal-dialog").innerHTML = `
       <div class="modal-hero modal-hero-zoom" data-open-modal-lb="0">
         <img ${smartImgAttrs(primary, [fallback])} alt="${esc(t(proj.title))}" />
-        <div class="modal-top-bar">
-          <span></span>
-          <button type="button" class="modal-close" data-close-modal="project-modal" aria-label="Close">${ICONS.close}</button>
-        </div>
+        <div class="modal-top-bar"><span></span><button type="button" class="modal-close" data-close-modal="project-modal" aria-label="Close">${ICONS.close}</button></div>
         <span class="modal-zoom-pill">${ICONS.zoom}<span>${esc(t(m.zoomHint))}</span></span>
       </div>
       <div class="modal-body">
@@ -562,7 +595,7 @@
     if (!state.lightbox.open && !state.a4Open) document.body.style.overflow = "";
   }
 
-  /* ---------------- In-App A4 Resume Reader Modal ---------------- */
+  /* ---------------- 7. In-App A4 Resume Reader Modal ---------------- */
   function openA4Reader() {
     if (!MEMBER) return;
     const rp = S.ui?.resumePage || {};
@@ -573,7 +606,6 @@
     document.getElementById("a4-print-btn").innerHTML = `${ICONS.printer}<span>${esc(t(rp.printA4Btn))}</span>`;
     document.getElementById("a4-reader-sheet").innerHTML = html;
     document.getElementById("print-resume").innerHTML = html;
-
     const backdrop = document.getElementById("a4-reader-backdrop");
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden", "false");
@@ -630,7 +662,7 @@
     if (!state.activeProjectId && !state.a4Open) document.body.style.overflow = "";
   }
 
-  /* ---------------- Clean Footer (ZERO admin links) ---------------- */
+  /* ---------------- Footer (ZERO admin links) ---------------- */
   function renderFooter() {
     const rp = S.ui?.resumePage || {};
     document.getElementById("site-footer").innerHTML = `
@@ -647,7 +679,7 @@
     `;
   }
 
-  /* ---------------- Reveal, Glow, Scroll Progress ---------------- */
+  /* ---------------- Scroll Reveal & Jump-Bar Scroll Spy ---------------- */
   function initReveal() {
     if (state.revealObserver) state.revealObserver.disconnect();
     const els = document.querySelectorAll(".reveal");
@@ -663,20 +695,44 @@
     els.forEach(el => state.revealObserver.observe(el));
   }
 
+  function initScrollSpy() {
+    const onScroll = () => {
+      document.getElementById("site-header")?.classList.toggle("scrolled", window.scrollY > 18);
+      const bar = document.getElementById("scroll-progress-bar");
+      if (bar) {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
+      }
+      const links = Array.from(document.querySelectorAll("[data-jump]"));
+      if (!links.length) return;
+      let activeId = links[0].getAttribute("data-jump");
+      const offset = window.scrollY + 185;
+      links.forEach(l => {
+        const id = l.getAttribute("data-jump");
+        const sec = document.getElementById(id);
+        if (sec && !sec.hidden && sec.offsetTop <= offset) activeId = id;
+      });
+      links.forEach(l => l.classList.toggle("active", l.getAttribute("data-jump") === activeId));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   function renderAll() {
     applyTheme();
     updateDynamicSeo();
     if (!MEMBER) {
-      const slug = new URLSearchParams(window.location.search).get("member") || "sajjadi";
-      renderNotFound(slug);
+      renderNotFound(new URLSearchParams(window.location.search).get("member") || "sajjadi");
       return;
     }
     renderHeader();
     renderHero();
     renderTShapedCard();
-    renderTimelineAndCerts();
+    renderTimeline();
     renderSkills();
+    renderCertifications();
     renderProjects();
+    renderJumpBar();
     renderFooter();
     document.getElementById("print-resume").innerHTML = UI.buildPrintResumeHtml(
       MEMBER, state.lang, MEMBER_PROJECTS, t(S.brand_name) || "VectorLine Studio"
@@ -686,6 +742,13 @@
 
   function bindEvents() {
     document.addEventListener("click", async (e) => {
+      if (e.target.closest("#exit-draft-preview")) {
+        DB.disableLiveDraftPreview();
+        const url = new URL(window.location.href);
+        url.searchParams.delete("preview");
+        window.location.replace(url.href);
+        return;
+      }
       if (e.target.closest("#theme-toggle")) {
         state.theme = state.theme === "dark" ? "light" : "dark";
         DB.safeSet(DB.KEYS.theme, state.theme);
@@ -702,17 +765,10 @@
         openA4Reader();
         return;
       }
-      if (e.target.closest("#a4-close-btn") || e.target.id === "a4-reader-backdrop") {
-        closeA4Reader();
-        return;
-      }
-      if (e.target.closest("#a4-print-btn")) {
-        window.print();
-        return;
-      }
-      if (e.target.closest("#a4-copy-summary-btn")) {
-        const txt = UI.buildExecutiveSummaryText(MEMBER, state.lang, MEMBER_PROJECTS);
-        await UI.copyText(txt);
+      if (e.target.closest("#a4-close-btn") || e.target.id === "a4-reader-backdrop") { closeA4Reader(); return; }
+      if (e.target.closest("#a4-print-btn")) { window.print(); return; }
+      if (e.target.closest("#a4-copy-summary-btn") || e.target.closest("#copy-exec-summary-btn")) {
+        await UI.copyText(UI.buildExecutiveSummaryText(MEMBER, state.lang, MEMBER_PROJECTS));
         showToast(t(S.ui?.resumePage?.summaryCopied));
         return;
       }
@@ -731,7 +787,6 @@
         showToast(state.lang === "fa" ? "کد کپی شد." : "Code copied.");
         return;
       }
-
       const certBtn = e.target.closest("[data-open-cert]");
       if (certBtn) {
         const idx = Number(certBtn.getAttribute("data-open-cert")) || 0;
@@ -770,7 +825,6 @@
         document.querySelectorAll("[data-gallery-index]").forEach((btn, i) => btn.classList.toggle("active", i === idx));
         return;
       }
-
       if (e.target.closest("#lightbox-close") || e.target.id === "lightbox-backdrop" || e.target.id === "lightbox-stage") { closeLightbox(); return; }
       if (e.target.closest("#lightbox-prev")) { stepLightbox(-1); return; }
       if (e.target.closest("#lightbox-next")) { stepLightbox(1); return; }
@@ -791,15 +845,6 @@
       }
     });
 
-    window.addEventListener("scroll", () => {
-      document.getElementById("site-header")?.classList.toggle("scrolled", window.scrollY > 18);
-      const bar = document.getElementById("scroll-progress-bar");
-      if (bar) {
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
-      }
-    }, { passive: true });
-
     if (window.matchMedia("(hover: hover)").matches) {
       document.addEventListener("pointermove", (e) => {
         const card = e.target.closest(".glow-card");
@@ -812,16 +857,37 @@
   }
 
   async function boot() {
-    const { data } = await DB.loadPlatformData();
+    const { data, source } = await DB.loadPlatformData();
     if (!data) {
       document.body.innerHTML = '<main style="padding:3rem;font:16px sans-serif;text-align:center">Could not load resume data.</main>';
       return;
     }
     DATA = data;
     S = data.studio_settings || {};
+    if (source === "local_draft") {
+      const banner = document.getElementById("draft-preview-banner");
+      if (banner) {
+        banner.hidden = false;
+        if (state.lang === "en") {
+          document.getElementById("draft-preview-label").textContent = "Live draft preview is active. These edits have not been published yet.";
+          document.getElementById("exit-draft-preview").textContent = "Exit preview";
+        }
+      }
+    }
+
     const slug = (new URLSearchParams(window.location.search).get("member") || window.VECTORLINE_CONFIG?.DEFAULT_MEMBER_SLUG || "sajjadi").trim().toLowerCase();
     MEMBER = DB.getMemberBySlug(slug, DATA, false);
-    MEMBER_PROJECTS = MEMBER ? DB.getProjectsForMember(MEMBER.slug, DATA) : [];
+    if (MEMBER) {
+      const directProjects = DB.getProjectsForMember(MEMBER.slug, DATA);
+      if (directProjects.length > 0) {
+        MEMBER_PROJECTS = directProjects;
+        USING_SHARED_PROJECTS = false;
+      } else {
+        // Show studio showcase as shared team work until dedicated projects are assigned
+        MEMBER_PROJECTS = (DATA.studio_projects || []).slice(0, 3);
+        USING_SHARED_PROJECTS = MEMBER_PROJECTS.length > 0;
+      }
+    }
 
     document.addEventListener("error", event => {
       const img = event.target;
@@ -830,6 +896,7 @@
 
     renderAll();
     bindEvents();
+    initScrollSpy();
   }
 
   boot();
