@@ -16,6 +16,6 @@ window.VECTORLINE_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable__3oTzjTJBVR3sQqdZawXXA_p6ak1f8M",
   STORAGE_BUCKET: "studio-media",
   FALLBACK_JSON_PATH: "./assets/data/site-data.json",
-  DEFAULT_MEMBER_SLUG: "sajadi",
+  DEFAULT_MEMBER_SLUG: "sajjadi",
   FORCE_LOCAL_JSON: false
 };
