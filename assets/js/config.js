@@ -13,7 +13,7 @@
 window.VECTORLINE_CONFIG = {
   SITE_URL: "https://vectorline-studio.github.io/",
   SUPABASE_URL: "https://oziecroemuyxqjqewmdg.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable__3oTzjTJBVR3sQqdZawXXA_p6ak1f8M",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im96aWVjcm9lbXV5eHFqcWV3bWRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjU5ODQsImV4cCI6MjExMzM0MTk4NH0.e5vyGTprwxYk0eW7_HZERiFF5e4JZD544T6MJhJdB_E",
   STORAGE_BUCKET: "studio-media",
   FALLBACK_JSON_PATH: "./assets/data/site-data.json",
   DEFAULT_MEMBER_SLUG: "sajjadi",
